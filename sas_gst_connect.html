@@ -1,0 +1,2233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SAS GST Connect | GST Professionals & Clients Portal</title>
+    <!-- Tailwind CSS for responsive layout and sleek UI components -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Font Awesome for clean icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        navy: {
+                            800: '#175269',
+                            900: '#10243a',
+                            950: '#0a1826',
+                        },
+                        teal: {
+                            500: '#159a91',
+                            600: '#107c75',
+                            50: '#e9f5f3',
+                            200: '#7ee0d4',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        html { scroll-behavior: smooth; }
+        body { background-color: #f4f7fa; color: #203247; }
+        
+        /* Custom subtle scrollbar */
+        ::-webkit-scrollbar { width: 6px; height: 6px; }
+        ::-webkit-scrollbar-track { background: #f1f5f9; }
+        ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+
+        /* Smooth fade transitions */
+        .fade-in { animation: fadeIn 0.25s ease-out forwards; }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(8px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body class="antialiased min-h-screen flex flex-col">
+
+    <!-- ==================== DEMO OTP / NOTIFICATION TOAST ==================== -->
+    <div id="toastContainer" class="fixed top-4 right-4 z-[9999] flex flex-col gap-3 max-w-sm w-full pointer-events-none px-4 sm:px-0"></div>
+
+    <!-- ==================== HEADER / NAVBAR ==================== -->
+    <header class="bg-white border-b border-slate-200 sticky top-0 z-50 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+            <!-- Brand Logo -->
+            <div onclick="goHome()" class="flex items-center gap-3 cursor-pointer group">
+                <div class="bg-navy-900 text-white w-10 h-10 rounded-xl flex items-center justify-center font-bold text-lg shadow-sm group-hover:bg-teal-500 transition-colors">
+                    SG
+                </div>
+                <div>
+                    <h1 class="text-base sm:text-lg font-extrabold text-navy-900 leading-tight tracking-tight">CAS GST CONNECT</h1>
+                    <p class="text-[10px] font-bold text-teal-500 tracking-widest uppercase">GST & Business Support Network</p>
+                </div>
+            </div>
+
+            <!-- Public Navigation Links (Visible when logged out) -->
+            <nav id="publicNavLinks" class="hidden md:flex items-center gap-7 text-sm font-semibold text-slate-600">
+                <a href="#home" class="hover:text-teal-500 transition-colors">Home</a>
+                <a href="#services" class="hover:text-teal-500 transition-colors">Services</a>
+                <a href="#directory" class="hover:text-teal-500 transition-colors">Professionals</a>
+                <a href="#how-it-works" class="hover:text-teal-500 transition-colors">How It Works</a>
+            </nav>
+
+            <!-- Action Buttons (Changes dynamically based on Login state) -->
+            <div id="headerActions" class="flex items-center gap-2 sm:gap-3">
+                <button onclick="openAuthModal('login', 'professional')" class="hidden sm:inline-flex items-center gap-2 px-3.5 py-2 text-xs sm:text-sm font-bold text-navy-900 bg-slate-100 hover:bg-slate-200 rounded-lg transition-colors">
+                    <i class="fa-solid fa-right-to-bracket text-teal-500"></i> Login
+                </button>
+                <button onclick="openAuthModal('register', 'professional')" class="inline-flex items-center gap-2 px-4 py-2 text-xs sm:text-sm font-bold text-white bg-teal-500 hover:bg-teal-600 rounded-lg shadow-sm transition-colors">
+                    <i class="fa-solid fa-user-plus"></i> Register
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- ==================== VIEW 1: PUBLIC LANDING PAGE ==================== -->
+    <main id="landingView" class="flex-grow">
+        <!-- HERO SECTION -->
+        <section id="home" class="bg-gradient-to-br from-navy-900 via-navy-900 to-navy-800 text-white py-14 sm:py-20 px-4 sm:px-6 lg:px-8">
+            <div class="max-w-7xl mx-auto grid lg:grid-cols-12 gap-10 items-center">
+                <!-- Left Hero Content -->
+                <div class="lg:col-span-7 space-y-6">
+                    <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 text-teal-200 text-xs font-bold tracking-wide border border-white/10">
+                        <span class="w-2 h-2 rounded-full bg-teal-200 animate-pulse"></span>
+                        Unified GST & Tax Support Meetup Platform
+                    </div>
+
+                    <h2 class="text-3xl sm:text-5xl font-extrabold leading-tight">
+                        Connect With The Right <span class="text-teal-200">GST Professionals</span>
+                    </h2>
+
+                    <p class="text-slate-300 text-base sm:text-lg max-w-2xl leading-relaxed">
+                        A dedicated platform bringing GST Professionals and Businesses together. Register your profile, log in securely via Email OTP, manage client compliance, and store all GST documents in one place.
+                    </p>
+
+                    <!-- Dual Register & Login Buttons on Front UI -->
+                    <div class="pt-2 flex flex-col sm:flex-row gap-4">
+                        <button onclick="openAuthModal('register', 'professional')" class="flex items-center justify-center gap-3 px-6 py-4 bg-teal-500 hover:bg-teal-600 text-white font-bold rounded-xl shadow-lg shadow-teal-500/20 transition-all transform hover:-translate-y-0.5">
+                            <i class="fa-solid fa-user-plus text-xl"></i>
+                            <div class="text-left">
+                                <div class="text-sm font-extrabold">Register New Account</div>
+                                <div class="text-[11px] font-normal text-teal-50">For GST Professionals & Clients</div>
+                            </div>
+                        </button>
+
+                        <button onclick="openAuthModal('login', 'professional')" class="flex items-center justify-center gap-3 px-6 py-4 bg-white hover:bg-slate-100 text-navy-900 font-bold rounded-xl shadow-lg transition-all transform hover:-translate-y-0.5">
+                            <i class="fa-solid fa-right-to-bracket text-xl text-teal-500"></i>
+                            <div class="text-left">
+                                <div class="text-sm font-extrabold">Member Login (OTP)</div>
+                                <div class="text-[11px] font-normal text-slate-500">Already registered? Sign in here</div>
+                            </div>
+                        </button>
+                    </div>
+
+                    <!-- Quick Info Banner -->
+                    <div class="text-xs text-slate-300 bg-white/5 border border-white/10 rounded-lg p-3 inline-block">
+                        <i class="fa-solid fa-shield-halved text-teal-200 mr-1.5"></i>
+                        <strong>Register First Policy:</strong> New users must complete registration before logging in via Email OTP. Demo accounts are also available inside the Login modal.
+                    </div>
+                </div>
+
+                <!-- Right Interactive Role Cards -->
+                <div class="lg:col-span-5">
+                    <div class="bg-white text-slate-800 rounded-2xl p-6 sm:p-7 shadow-2xl border border-slate-100">
+                        <div class="flex items-center justify-between mb-3">
+                            <h3 class="text-lg font-extrabold text-navy-900">Get Started</h3>
+                            <span class="text-xs font-semibold text-teal-600 bg-teal-50 px-2.5 py-1 rounded-md">OTP Verified</span>
+                        </div>
+                        <p class="text-xs text-slate-500 mb-5">Select your role to register a new account or log in to your dashboard:</p>
+
+                        <!-- Card 1: GST Professional -->
+                        <div class="p-4 rounded-xl border-2 border-slate-100 bg-slate-50/60 mb-4">
+                            <div class="flex items-center gap-3.5 mb-3">
+                                <div class="w-11 h-11 rounded-xl bg-navy-900 text-white flex items-center justify-center text-lg shrink-0">
+                                    <i class="fa-solid fa-user-tie"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-bold text-navy-900 text-base">GST Professional</h4>
+                                    <p class="text-xs text-slate-500">Manage clients, tasks, requests & filings</p>
+                                </div>
+                            </div>
+                            <div class="grid grid-cols-2 gap-2">
+                                <button onclick="openAuthModal('register', 'professional')" class="py-2 px-3 bg-navy-900 hover:bg-navy-800 text-white text-xs font-bold rounded-lg transition-colors">
+                                    Register
+                                </button>
+                                <button onclick="openAuthModal('login', 'professional')" class="py-2 px-3 bg-white hover:bg-slate-100 text-navy-900 border border-slate-300 text-xs font-bold rounded-lg transition-colors">
+                                    Pro Login
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Card 2: GST Client -->
+                        <div class="p-4 rounded-xl border-2 border-slate-100 bg-slate-50/60">
+                            <div class="flex items-center gap-3.5 mb-3">
+                                <div class="w-11 h-11 rounded-xl bg-teal-500 text-white flex items-center justify-center text-lg shrink-0">
+                                    <i class="fa-solid fa-building"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-bold text-navy-900 text-base">GST Client / Business</h4>
+                                    <p class="text-xs text-slate-500">Upload GST docs, find experts & send requests</p>
+                                </div>
+                            </div>
+                            <div class="grid grid-cols-2 gap-2">
+                                <button onclick="openAuthModal('register', 'client')" class="py-2 px-3 bg-teal-500 hover:bg-teal-600 text-white text-xs font-bold rounded-lg transition-colors">
+                                    Register
+                                </button>
+                                <button onclick="openAuthModal('login', 'client')" class="py-2 px-3 bg-white hover:bg-slate-100 text-navy-900 border border-slate-300 text-xs font-bold rounded-lg transition-colors">
+                                    Client Login
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SERVICES OVERVIEW SECTION -->
+        <section id="services" class="py-16 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+            <div class="text-center max-w-2xl mx-auto mb-12">
+                <span class="text-xs font-extrabold tracking-widest text-teal-500 uppercase">One Platform, Two Communities</span>
+                <h2 class="text-2xl sm:text-3xl font-extrabold text-navy-900 mt-2">Complete GST & Compliance Ecosystem</h2>
+                <p class="text-sm text-slate-500 mt-2">Seamless collaboration, client tracking, and secure document management for professionals and businesses.</p>
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-8">
+                <!-- Professional Features -->
+                <div class="bg-white p-7 rounded-2xl border border-slate-200/80 shadow-sm hover:shadow-md transition-shadow">
+                    <div class="w-12 h-12 rounded-xl bg-navy-900/10 text-navy-900 flex items-center justify-center text-2xl mb-5">
+                        <i class="fa-solid fa-user-check"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-navy-900 mb-2">For GST Professionals</h3>
+                    <p class="text-sm text-slate-500 mb-5">Register your expertise, onboard clients directly, and stay ahead of every compliance deadline.</p>
+                    <ul class="space-y-3 text-sm text-slate-600 mb-6">
+                        <li class="flex items-center gap-2.5"><i class="fa-solid fa-circle-check text-teal-500"></i> Receive and accept new work requests from registered clients</li>
+                        <li class="flex items-center gap-2.5"><i class="fa-solid fa-circle-check text-teal-500"></i> Manually add and manage your existing offline clients</li>
+                        <li class="flex items-center gap-2.5"><i class="fa-solid fa-circle-check text-teal-500"></i> Track pending GST returns (GSTR-1, GSTR-3B) and due dates</li>
+                        <li class="flex items-center gap-2.5"><i class="fa-solid fa-circle-check text-teal-500"></i> Upload GST certificates and return acknowledgements for clients</li>
+                    </ul>
+                    <div class="flex gap-3">
+                        <button onclick="openAuthModal('register', 'professional')" class="flex-1 py-3 bg-navy-900 hover:bg-navy-800 text-white font-bold rounded-xl text-sm transition-colors">
+                            Register as Professional
+                        </button>
+                        <button onclick="openAuthModal('login', 'professional')" class="px-5 py-3 bg-slate-100 hover:bg-slate-200 text-navy-900 font-bold rounded-xl text-sm transition-colors">
+                            Login
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Client Features -->
+                <div class="bg-white p-7 rounded-2xl border border-slate-200/80 shadow-sm hover:shadow-md transition-shadow">
+                    <div class="w-12 h-12 rounded-xl bg-teal-500/10 text-teal-600 flex items-center justify-center text-2xl mb-5">
+                        <i class="fa-solid fa-folder-open"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-navy-900 mb-2">For GST Clients</h3>
+                    <p class="text-sm text-slate-500 mb-5">Maintain your own GST document vault and connect with verified GST experts across India.</p>
+                    <ul class="space-y-3 text-sm text-slate-600 mb-6">
+                        <li class="flex items-center gap-2.5"><i class="fa-solid fa-circle-check text-teal-500"></i> Upload and organize your own GST documents 24/7</li>
+                        <li class="flex items-center gap-2.5"><i class="fa-solid fa-circle-check text-teal-500"></i> Search top GST professionals by city and area of expertise</li>
+                        <li class="flex items-center gap-2.5"><i class="fa-solid fa-circle-check text-teal-500"></i> Send work requests for GST registration, filing, or notices</li>
+                        <li class="flex items-center gap-2.5"><i class="fa-solid fa-circle-check text-teal-500"></i> View and download filings uploaded by your GST professional</li>
+                    </ul>
+                    <div class="flex gap-3">
+                        <button onclick="openAuthModal('register', 'client')" class="flex-1 py-3 bg-teal-500 hover:bg-teal-600 text-white font-bold rounded-xl text-sm transition-colors">
+                            Register as Client
+                        </button>
+                        <button onclick="openAuthModal('login', 'client')" class="px-5 py-3 bg-slate-100 hover:bg-slate-200 text-navy-900 font-bold rounded-xl text-sm transition-colors">
+                            Login
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- HOW IT WORKS SECTION -->
+        <section id="how-it-works" class="py-12 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto border-t border-slate-200/70">
+            <div class="text-center max-w-2xl mx-auto mb-10">
+                <span class="text-xs font-extrabold tracking-widest text-teal-500 uppercase">Simple 3-Step Workflow</span>
+                <h2 class="text-2xl sm:text-3xl font-extrabold text-navy-900 mt-2">How SAS GST Connect Works</h2>
+            </div>
+            <div class="grid sm:grid-cols-3 gap-6">
+                <div class="bg-white p-6 rounded-2xl border border-slate-200 text-center">
+                    <div class="w-10 h-10 rounded-full bg-teal-50 text-teal-600 font-extrabold flex items-center justify-center mx-auto mb-3">1</div>
+                    <h3 class="font-bold text-navy-900 text-base">Register Your Account</h3>
+                    <p class="text-xs text-slate-500 mt-1.5 leading-relaxed">Sign up as a GST Professional (with expertise) or as a GST Client (with business details).</p>
+                </div>
+                <div class="bg-white p-6 rounded-2xl border border-slate-200 text-center">
+                    <div class="w-10 h-10 rounded-full bg-teal-50 text-teal-600 font-extrabold flex items-center justify-center mx-auto mb-3">2</div>
+                    <h3 class="font-bold text-navy-900 text-base">Verify & Log In via OTP</h3>
+                    <p class="text-xs text-slate-500 mt-1.5 leading-relaxed">Log in securely using your registered email address and a 6-digit one-time verification code.</p>
+                </div>
+                <div class="bg-white p-6 rounded-2xl border border-slate-200 text-center">
+                    <div class="w-10 h-10 rounded-full bg-teal-50 text-teal-600 font-extrabold flex items-center justify-center mx-auto mb-3">3</div>
+                    <h3 class="font-bold text-navy-900 text-base">Collaborate & Manage Docs</h3>
+                    <p class="text-xs text-slate-500 mt-1.5 leading-relaxed">Connect on GST filings, add clients, track deadlines, and share compliance documents seamlessly.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- PUBLIC DIRECTORY PREVIEW -->
+        <section id="directory" class="py-16 px-4 sm:px-6 lg:px-8 bg-slate-200/50 border-t border-slate-200">
+            <div class="max-w-7xl mx-auto">
+                <div class="text-center max-w-2xl mx-auto mb-10">
+                    <span class="text-xs font-extrabold tracking-widest text-teal-500 uppercase">Verified Network</span>
+                    <h2 class="text-2xl sm:text-3xl font-extrabold text-navy-900 mt-2">Registered GST Professionals</h2>
+                    <p class="text-sm text-slate-500 mt-2">Browse our registered experts. Register or log in as a Client to send a work request.</p>
+                </div>
+
+                <!-- Search & Filter Bar -->
+                <div class="max-w-3xl mx-auto mb-8 flex flex-col sm:flex-row gap-3">
+                    <div class="relative flex-grow">
+                        <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-3.5 text-slate-400 text-sm"></i>
+                        <input type="text" id="publicSearchInput" oninput="renderPublicDirectory()" placeholder="Search by name, city, or GST expertise..." class="w-full pl-10 pr-4 py-2.5 bg-white border border-slate-300 rounded-xl text-sm focus:outline-none focus:border-teal-500">
+                    </div>
+                    <select id="publicCityFilter" onchange="renderPublicDirectory()" class="px-4 py-2.5 bg-white border border-slate-300 rounded-xl text-sm font-medium text-slate-700 focus:outline-none focus:border-teal-500">
+                        <option value="">All Cities</option>
+                    </select>
+                </div>
+
+                <!-- Directory Grid -->
+                <div id="publicDirectoryGrid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                    <!-- Populated via JS -->
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- ==================== VIEW 2: GST PROFESSIONAL DASHBOARD ==================== -->
+    <section id="proDashboardView" class="hidden flex-grow max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 fade-in">
+        <!-- Welcome Banner -->
+        <div class="bg-navy-900 text-white rounded-2xl p-6 sm:p-8 mb-8 flex flex-col md:flex-row md:items-center justify-between gap-4 shadow-md">
+            <div>
+                <div class="inline-flex items-center gap-2 text-xs font-bold text-teal-200 uppercase tracking-wider mb-1">
+                    <i class="fa-solid fa-user-tie"></i> GST Professional Dashboard
+                </div>
+                <h2 class="text-2xl sm:text-3xl font-extrabold" id="proWelcomeName">Welcome, CA Rahul Sharma</h2>
+                <p class="text-sm text-slate-300 mt-1" id="proWelcomeMeta">Expertise: GST Return Filing • City: Lucknow</p>
+            </div>
+            <div class="flex flex-wrap gap-3">
+                <button onclick="openAddClientModal()" class="px-4 py-2.5 bg-white hover:bg-slate-100 text-navy-900 text-xs sm:text-sm font-bold rounded-xl shadow-sm transition-colors flex items-center gap-2">
+                    <i class="fa-solid fa-user-plus text-teal-500"></i> + Add Client
+                </button>
+            </div>
+        </div>
+
+        <!-- Overview Stats Cards -->
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-5 mb-8">
+            <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm flex items-center gap-4">
+                <div class="w-12 h-12 rounded-xl bg-amber-100 text-amber-600 flex items-center justify-center text-xl">
+                    <i class="fa-solid fa-bell"></i>
+                </div>
+                <div>
+                    <p class="text-xs font-bold text-slate-400 uppercase">New Client Requests</p>
+                    <h3 class="text-2xl font-extrabold text-navy-900" id="statNewRequests">0</h3>
+                </div>
+            </div>
+
+            <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm flex items-center gap-4">
+                <div class="w-12 h-12 rounded-xl bg-teal-50 text-teal-600 flex items-center justify-center text-xl">
+                    <i class="fa-solid fa-users"></i>
+                </div>
+                <div>
+                    <p class="text-xs font-bold text-slate-400 uppercase">Total Active Clients</p>
+                    <h3 class="text-2xl font-extrabold text-navy-900" id="statActiveClients">0</h3>
+                </div>
+            </div>
+
+            <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm flex items-center gap-4">
+                <div class="w-12 h-12 rounded-xl bg-rose-100 text-rose-600 flex items-center justify-center text-xl">
+                    <i class="fa-solid fa-clock"></i>
+                </div>
+                <div>
+                    <p class="text-xs font-bold text-slate-400 uppercase">Pending GST Tasks</p>
+                    <h3 class="text-2xl font-extrabold text-navy-900" id="statPendingTasks">0</h3>
+                </div>
+            </div>
+        </div>
+
+        <!-- Dashboard Navigation Tabs -->
+        <div class="flex border-b border-slate-200 mb-6 gap-6 overflow-x-auto">
+            <button onclick="switchProTab('requests')" id="proTabBtn-requests" class="pb-3 text-sm font-bold border-b-2 border-teal-500 text-teal-600 whitespace-nowrap">
+                <i class="fa-solid fa-inbox mr-1.5"></i> Incoming Requests <span id="badgeNewReq" class="ml-1 bg-amber-100 text-amber-700 text-xs px-2 py-0.5 rounded-full">0</span>
+            </button>
+            <button onclick="switchProTab('clients')" id="proTabBtn-clients" class="pb-3 text-sm font-bold border-b-2 border-transparent text-slate-500 hover:text-navy-900 whitespace-nowrap">
+                <i class="fa-solid fa-folder-tree mr-1.5"></i> My Clients, Folders & Pending Work
+            </button>
+        </div>
+
+        <!-- TAB 1: NEW CLIENT REQUESTS -->
+        <div id="proTab-requests" class="space-y-4">
+            <div class="flex items-center justify-between">
+                <h3 class="text-lg font-bold text-navy-900">Incoming Client Requests</h3>
+                <span class="text-xs text-slate-500">Accepting a request automatically adds the client to your active client list</span>
+            </div>
+            <div id="proRequestsList" class="grid md:grid-cols-2 gap-4">
+                <!-- Populated dynamically -->
+            </div>
+        </div>
+
+        <!-- TAB 2: MY CLIENTS & PENDING WORK -->
+        <div id="proTab-clients" class="hidden space-y-6">
+            <div class="grid lg:grid-cols-12 gap-6">
+                <!-- Active Clients List with Per-Client Document Folders -->
+                <div class="lg:col-span-6 bg-white p-5 rounded-2xl border border-slate-200 shadow-sm h-fit">
+                    <div class="flex items-center justify-between mb-1">
+                        <h3 class="text-base font-bold text-navy-900">My Active Clients & GST Folders</h3>
+                        <button onclick="openAddClientModal()" class="text-xs font-bold px-3 py-1.5 bg-teal-50 text-teal-700 hover:bg-teal-100 rounded-lg transition-colors">
+                            + Add Client
+                        </button>
+                    </div>
+                    <p class="text-[11px] text-slate-500 mb-4">Each client has a dedicated GST folder. Documents uploaded here sync directly to that client's account.</p>
+                    <div id="proActiveClientsList" class="space-y-3.5">
+                        <!-- Populated dynamically -->
+                    </div>
+                </div>
+
+                <!-- Pending Work / Tasks Tracker -->
+                <div class="lg:col-span-6 bg-white p-5 rounded-2xl border border-slate-200 shadow-sm h-fit">
+                    <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+                        <h3 class="text-base font-bold text-navy-900">Client Pending Work & Compliance Tasks</h3>
+                        <button onclick="openAddTaskModal()" class="text-xs font-bold px-3 py-1.5 bg-navy-900 text-white rounded-lg hover:bg-navy-800 transition-colors">
+                            + Add Work Task
+                        </button>
+                    </div>
+                    <div id="proTasksList" class="space-y-3">
+                        <!-- Populated dynamically -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== VIEW 3: GST CLIENT DASHBOARD ==================== -->
+    <section id="clientDashboardView" class="hidden flex-grow max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 fade-in">
+        <!-- Client Welcome Banner -->
+        <div class="bg-gradient-to-r from-navy-900 to-navy-800 text-white rounded-2xl p-6 sm:p-8 mb-8 flex flex-col md:flex-row md:items-center justify-between gap-4 shadow-md">
+            <div>
+                <div class="inline-flex items-center gap-2 text-xs font-bold text-teal-200 uppercase tracking-wider mb-1">
+                    <i class="fa-solid fa-building"></i> GST Client Dashboard
+                </div>
+                <h2 class="text-2xl sm:text-3xl font-extrabold" id="clientWelcomeName">Welcome, Amit Verma</h2>
+                <p class="text-sm text-slate-300 mt-1" id="clientWelcomeMeta">Business: Verma Traders & Co. • City: Lucknow</p>
+            </div>
+            <div class="flex flex-wrap gap-3">
+                <button onclick="openClientUploadDocModal()" class="px-4 py-2.5 bg-white hover:bg-slate-100 text-navy-900 text-xs sm:text-sm font-bold rounded-xl shadow-sm transition-colors flex items-center gap-2">
+                    <i class="fa-solid fa-cloud-arrow-up text-teal-500"></i> + Upload GST Document
+                </button>
+                <button onclick="switchClientTab('search')" class="px-4 py-2.5 bg-teal-500 hover:bg-teal-600 text-white text-xs sm:text-sm font-bold rounded-xl shadow-sm transition-colors flex items-center gap-2">
+                    <i class="fa-solid fa-magnifying-glass"></i> Find GST Professional
+                </button>
+            </div>
+        </div>
+
+        <!-- Client Dashboard Tabs -->
+        <div class="flex border-b border-slate-200 mb-6 gap-6 overflow-x-auto">
+            <button onclick="switchClientTab('documents')" id="clientTabBtn-documents" class="pb-3 text-sm font-bold border-b-2 border-teal-500 text-teal-600 whitespace-nowrap">
+                <i class="fa-solid fa-file-shield mr-1.5"></i> My GST Documents Vault <span id="badgeClientDocs" class="ml-1 bg-teal-50 text-teal-700 text-xs px-2 py-0.5 rounded-full">0</span>
+            </button>
+            <button onclick="switchClientTab('search')" id="clientTabBtn-search" class="pb-3 text-sm font-bold border-b-2 border-transparent text-slate-500 hover:text-navy-900 whitespace-nowrap">
+                <i class="fa-solid fa-user-tie mr-1.5"></i> Find GST Professionals
+            </button>
+            <button onclick="switchClientTab('requests')" id="clientTabBtn-requests" class="pb-3 text-sm font-bold border-b-2 border-transparent text-slate-500 hover:text-navy-900 whitespace-nowrap">
+                <i class="fa-solid fa-paper-plane mr-1.5"></i> My Sent Requests <span id="badgeClientReqs" class="ml-1 bg-slate-200 text-slate-700 text-xs px-2 py-0.5 rounded-full">0</span>
+            </button>
+        </div>
+
+        <!-- CLIENT TAB 1: MY GST DOCUMENTS -->
+        <div id="clientTab-documents" class="space-y-4">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <div>
+                    <h3 class="text-lg font-bold text-navy-900">My GST Documents Vault</h3>
+                    <p class="text-xs text-slate-500">Access documents uploaded by you as well as filings shared by your GST Professional.</p>
+                </div>
+                <button onclick="openClientUploadDocModal()" class="self-start sm:self-auto px-4 py-2 bg-teal-500 hover:bg-teal-600 text-white text-xs font-bold rounded-xl shadow-sm transition-colors">
+                    + Upload Own Document
+                </button>
+            </div>
+            <div id="clientDocumentsGrid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5 pt-2">
+                <!-- Populated dynamically -->
+            </div>
+        </div>
+
+        <!-- CLIENT TAB 2: SEARCH BEST GST PROFESSIONALS -->
+        <div id="clientTab-search" class="hidden space-y-6">
+            <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm">
+                <h3 class="text-base font-bold text-navy-900 mb-3">Search Top GST Professionals</h3>
+                <div class="grid sm:grid-cols-3 gap-3">
+                    <div class="relative">
+                        <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-3.5 text-slate-400 text-sm"></i>
+                        <input type="text" id="clientProSearchInput" oninput="renderClientProSearch()" placeholder="Search by name or expertise..." class="w-full pl-10 pr-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:outline-none focus:border-teal-500">
+                    </div>
+                    <select id="clientProCityFilter" onchange="renderClientProSearch()" class="px-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm text-slate-700 focus:outline-none focus:border-teal-500">
+                        <option value="">All Cities</option>
+                    </select>
+                    <select id="clientProExpertiseFilter" onchange="renderClientProSearch()" class="px-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm text-slate-700 focus:outline-none focus:border-teal-500">
+                        <option value="">All Expertise</option>
+                        <option value="GST Registration">GST Registration</option>
+                        <option value="GST Return Filing">GST Return Filing</option>
+                        <option value="GST Audit & Notice">GST Audit & Notice</option>
+                        <option value="Income Tax & Accounting">Income Tax & Accounting</option>
+                    </select>
+                </div>
+            </div>
+
+            <div id="clientProSearchResults" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
+                <!-- Populated dynamically -->
+            </div>
+        </div>
+
+        <!-- CLIENT TAB 3: MY SENT REQUESTS -->
+        <div id="clientTab-requests" class="hidden space-y-4">
+            <h3 class="text-lg font-bold text-navy-900">Sent GST Work Requests</h3>
+            <div id="clientSentRequestsList" class="grid md:grid-cols-2 gap-4">
+                <!-- Populated dynamically -->
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== MODAL 1: REGISTER FIRST & EMAIL OTP LOGIN ==================== -->
+    <div id="authModal" class="hidden fixed inset-0 z-50 bg-navy-950/70 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-white rounded-2xl max-w-md w-full p-6 sm:p-7 shadow-2xl relative fade-in max-h-[92vh] overflow-y-auto">
+            <button onclick="closeModal('authModal')" class="absolute top-4 right-4 w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-600 flex items-center justify-center">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+
+            <!-- Top Mode Switcher: Register vs Login -->
+            <div class="flex border-b border-slate-200 mb-5 pr-8">
+                <button type="button" id="authModeRegisterBtn" onclick="setAuthMode('register')" class="flex-1 pb-2.5 text-sm font-extrabold border-b-2 border-teal-500 text-teal-600 transition-colors">
+                    1. New Registration
+                </button>
+                <button type="button" id="authModeLoginBtn" onclick="setAuthMode('login')" class="flex-1 pb-2.5 text-sm font-extrabold border-b-2 border-transparent text-slate-400 hover:text-navy-900 transition-colors">
+                    2. Member Login (OTP)
+                </button>
+            </div>
+
+            <!-- Role Switcher Pills -->
+            <div class="flex p-1 bg-slate-100 rounded-xl mb-5">
+                <button type="button" id="authRoleProBtn" onclick="setAuthRole('professional')" class="flex-1 py-2 text-xs font-bold rounded-lg transition-all">
+                    <i class="fa-solid fa-user-tie mr-1"></i> GST Professional
+                </button>
+                <button type="button" id="authRoleClientBtn" onclick="setAuthRole('client')" class="flex-1 py-2 text-xs font-bold rounded-lg transition-all">
+                    <i class="fa-solid fa-building mr-1"></i> GST Client
+                </button>
+            </div>
+
+            <!-- PANEL A: REGISTRATION FORM (STRICTLY REQUIRED FIRST) -->
+            <div id="authPanelRegister">
+                <h3 class="text-lg font-extrabold text-navy-900" id="regPanelTitle">GST Professional Registration</h3>
+                <p class="text-xs text-slate-500 mt-0.5 mb-4">Create your account first. Once registered, you can log in anytime using Email OTP.</p>
+
+                <form onsubmit="handleCompleteRegistration(event)" class="space-y-3">
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 mb-1">Full Name *</label>
+                        <input type="text" id="regName" required placeholder="e.g., CA Priya Singh" class="w-full px-3.5 py-2 border border-slate-300 rounded-xl text-sm focus:outline-none focus:border-teal-500">
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 mb-1">Email Address *</label>
+                        <input type="email" id="regEmail" required placeholder="name@example.com" class="w-full px-3.5 py-2 border border-slate-300 rounded-xl text-sm focus:outline-none focus:border-teal-500">
+                    </div>
+
+                    <div class="grid grid-cols-2 gap-3">
+                        <div>
+                            <label class="block text-xs font-bold text-slate-700 mb-1">Mobile Number *</label>
+                            <input type="tel" id="regPhone" required placeholder="9876543210" class="w-full px-3.5 py-2 border border-slate-300 rounded-xl text-sm focus:outline-none focus:border-teal-500">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-slate-700 mb-1">City *</label>
+                            <input type="text" id="regCity" required placeholder="e.g., Lucknow" class="w-full px-3.5 py-2 border border-slate-300 rounded-xl text-sm focus:outline-none focus:border-teal-500">
+                        </div>
+                    </div>
+
+                    <!-- Dynamic Role Specific Fields -->
+                    <div id="regDynamicFields" class="space-y-3"></div>
+
+                    <button type="submit" class="w-full py-3 bg-teal-500 hover:bg-teal-600 text-white font-bold rounded-xl text-sm shadow-md transition-colors mt-2">
+                        Complete Registration →
+                    </button>
+                </form>
+
+                <p class="text-center text-xs text-slate-500 mt-4">
+                    Already registered? <button type="button" onclick="setAuthMode('login')" class="text-teal-600 font-bold hover:underline">Proceed to OTP Login</button>
+                </p>
+            </div>
+
+            <!-- PANEL B: LOGIN STEP 1 (ENTER REGISTERED EMAIL) -->
+            <div id="authPanelLoginEmail" class="hidden">
+                <h3 class="text-lg font-extrabold text-navy-900" id="loginPanelTitle">GST Professional Login</h3>
+                <p class="text-xs text-slate-500 mt-0.5 mb-4">Enter your registered email address to receive a 6-digit login OTP.</p>
+
+                <!-- Unregistered Warning Banner (Hidden by default) -->
+                <div id="notRegisteredAlert" class="hidden bg-rose-50 border border-rose-200 rounded-xl p-3.5 mb-4 text-xs text-rose-800">
+                    <div class="font-bold flex items-center gap-1.5 mb-1">
+                        <i class="fa-solid fa-circle-exclamation text-rose-600"></i> Account Not Found
+                    </div>
+                    <p class="mb-2">This email is not registered under the selected role. Please register first before logging in.</p>
+                    <button type="button" onclick="switchToRegisterWithEmail()" class="px-3 py-1.5 bg-rose-600 hover:bg-rose-700 text-white font-bold rounded-lg text-[11px]">
+                        Register This Email Now →
+                    </button>
+                </div>
+
+                <form onsubmit="handleSendOTP(event)" class="space-y-4">
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 mb-1.5">Registered Email Address *</label>
+                        <div class="relative">
+                            <i class="fa-solid fa-envelope absolute left-3.5 top-3 text-slate-400 text-sm"></i>
+                            <input type="email" id="loginEmailInput" required placeholder="Enter registered email..." class="w-full pl-10 pr-4 py-2.5 border border-slate-300 rounded-xl text-sm focus:outline-none focus:border-teal-500">
+                        </div>
+                    </div>
+
+                    <button type="submit" class="w-full py-3 bg-navy-900 hover:bg-navy-800 text-white font-bold rounded-xl text-sm shadow-md transition-colors">
+                        Send Verification OTP →
+                    </button>
+                </form>
+
+                <!-- Sample Registered Accounts for Instant Demo Testing -->
+                <div class="mt-6 pt-4 border-t border-slate-100">
+                    <p class="text-[11px] font-bold text-slate-400 uppercase mb-2">Sample Registered Accounts (Click to Fill):</p>
+                    <div id="quickDemoButtons" class="flex flex-wrap gap-2"></div>
+                </div>
+            </div>
+
+            <!-- PANEL C: LOGIN STEP 2 (VERIFY 6-DIGIT OTP) -->
+            <div id="authPanelLoginOTP" class="hidden">
+                <button type="button" onclick="backToLoginEmail()" class="text-xs font-bold text-teal-600 hover:underline mb-3 inline-flex items-center gap-1">
+                    <i class="fa-solid fa-arrow-left"></i> Change Email
+                </button>
+                <h3 class="text-lg font-extrabold text-navy-900">Verify Email OTP</h3>
+                <p class="text-xs text-slate-500 mt-1 mb-4">A 6-digit verification code has been sent to <strong id="displayTargetEmail" class="text-navy-900"></strong>.</p>
+
+                <!-- On-Screen Demo OTP Helper -->
+                <div class="bg-teal-50 border border-teal-200 rounded-xl p-3 mb-4 flex items-center justify-between">
+                    <div class="text-xs text-teal-800">
+                        <span class="font-bold">Simulated Email OTP:</span> <span id="onScreenOtpCode" class="font-mono font-extrabold text-base tracking-widest text-navy-900 ml-1">123456</span>
+                    </div>
+                    <button type="button" onclick="autoFillOTP()" class="text-xs font-bold px-2.5 py-1 bg-teal-500 text-white rounded-lg hover:bg-teal-600">
+                        Auto-Fill
+                    </button>
+                </div>
+
+                <form onsubmit="handleVerifyOTP(event)" class="space-y-4">
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 mb-1.5">Enter 6-Digit OTP *</label>
+                        <input type="text" id="authOtpInput" maxlength="6" required placeholder="● ● ● ● ● ●" class="w-full px-4 py-3 border border-slate-300 rounded-xl text-center font-mono text-lg font-bold tracking-[0.5em] focus:outline-none focus:border-teal-500">
+                    </div>
+                    <button type="submit" class="w-full py-3 bg-teal-500 hover:bg-teal-600 text-white font-bold rounded-xl text-sm shadow-md transition-colors">
+                        Verify & Log In →
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== MODAL 2: ADD CLIENT DIRECTLY (GST PROFESSIONAL) ==================== -->
+    <div id="addClientModal" class="hidden fixed inset-0 z-50 bg-navy-950/70 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl relative fade-in max-h-[92vh] overflow-y-auto">
+            <button onclick="closeModal('addClientModal')" class="absolute top-4 right-4 w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-600 flex items-center justify-center">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+
+            <h3 class="text-lg font-extrabold text-navy-900">Add Client Directly</h3>
+            <p class="text-xs text-slate-500 mt-1 mb-4">Add a client to your active list and create their dedicated GST document folder.</p>
+
+            <form onsubmit="handleAddClientDirectly(event)" class="space-y-3">
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-1">Client Contact Name *</label>
+                    <input type="text" id="newCliName" required placeholder="e.g., Ramesh Agarwal" class="w-full px-3.5 py-2 border border-slate-300 rounded-xl text-sm focus:outline-none focus:border-teal-500">
+                </div>
+
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-1">Business / Firm Name *</label>
+                    <input type="text" id="newCliBusiness" required placeholder="e.g., Agarwal Industries" class="w-full px-3.5 py-2 border border-slate-300 rounded-xl text-sm focus:outline-none focus:border-teal-500">
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 mb-1">Client Email *</label>
+                        <input type="email" id="newCliEmail" required placeholder="client@business.com" class="w-full px-3.5 py-2 border border-slate-300 rounded-xl text-sm focus:outline-none focus:border-teal-500">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 mb-1">Mobile Number *</label>
+                        <input type="tel" id="newCliPhone" required placeholder="9876543210" class="w-full px-3.5 py-2 border border-slate-300 rounded-xl text-sm focus:outline-none focus:border-teal-500">
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 mb-1">City *</label>
+                        <input type="text" id="newCliCity" required placeholder="e.g., Lucknow" class="w-full px-3.5 py-2 border border-slate-300 rounded-xl text-sm focus:outline-none focus:border-teal-500">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 mb-1">GSTIN (Optional)</label>
+                        <input type="text" id="newCliGstin" placeholder="09ABCDE1234F1Z5" class="w-full px-3.5 py-2 border border-slate-300 rounded-xl text-sm uppercase focus:outline-none focus:border-teal-500">
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-1">Initial Pending GST Work (Optional)</label>
+                    <input type="text" id="newCliTask" placeholder="e.g., GSTR-3B Monthly Filing" class="w-full px-3.5 py-2 border border-slate-300 rounded-xl text-sm focus:outline-none focus:border-teal-500">
+                </div>
+
+                <button type="submit" class="w-full py-3 bg-teal-500 hover:bg-teal-600 text-white font-bold rounded-xl text-sm shadow-md transition-colors mt-2">
+                    Save Client to My List
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- ==================== MODAL 3: CLIENT SELF DOCUMENT UPLOAD ==================== -->
+    <div id="clientUploadDocModal" class="hidden fixed inset-0 z-50 bg-navy-950/70 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl relative fade-in">
+            <button onclick="closeModal('clientUploadDocModal')" class="absolute top-4 right-4 w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-600 flex items-center justify-center">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+
+            <h3 class="text-lg font-extrabold text-navy-900">Upload Own GST Document</h3>
+            <p class="text-xs text-slate-500 mt-1 mb-4">Add your GST certificate, invoices, or tax receipts to your personal vault.</p>
+
+            <form onsubmit="handleClientUploadDocument(event)" class="space-y-4">
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-1">Document Title *</label>
+                    <input type="text" id="cliDocTitleInput" required placeholder="e.g., GST Certificate Copy" class="w-full px-3.5 py-2.5 border border-slate-300 rounded-xl text-sm focus:outline-none focus:border-teal-500">
+                </div>
+
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-1">Document Category *</label>
+                    <select id="cliDocCategoryInput" required class="w-full px-3.5 py-2.5 border border-slate-300 rounded-xl text-sm focus:outline-none focus:border-teal-500">
+                        <option value="GST Registration Certificate">GST Registration Certificate</option>
+                        <option value="Tax Invoice / Purchase Register">Tax Invoice / Purchase Register</option>
+                        <option value="GST Challan / Payment Proof">GST Challan / Payment Proof</option>
+                        <option value="Department Notice / Letter">Department Notice / Letter</option>
+                    </select>
+                </div>
+
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-1">Select File (PDF / Image)</label>
+                    <input type="file" id="cliDocFileInput" accept=".pdf,.png,.jpg,.jpeg" class="w-full text-xs text-slate-500 file:mr-3 file:py-2 file:px-4 file:rounded-lg file:border-0 file:text-xs file:font-bold file:bg-teal-50 file:text-teal-700 hover:file:bg-teal-100">
+                </div>
+
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-1">Notes (Optional)</label>
+                    <textarea id="cliDocNotesInput" rows="2" placeholder="Add reference notes for this document..." class="w-full px-3.5 py-2 border border-slate-300 rounded-xl text-sm focus:outline-none focus:border-teal-500"></textarea>
+                </div>
+
+                <button type="submit" class="w-full py-3 bg-teal-500 hover:bg-teal-600 text-white font-bold rounded-xl text-sm shadow-md transition-colors">
+                    Save Document to Vault
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- ==================== MODAL 4: SEND GST WORK REQUEST (CLIENT -> PRO) ==================== -->
+    <div id="sendRequestModal" class="hidden fixed inset-0 z-50 bg-navy-950/70 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl relative fade-in">
+            <button onclick="closeModal('sendRequestModal')" class="absolute top-4 right-4 w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-600 flex items-center justify-center">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+
+            <h3 class="text-lg font-extrabold text-navy-900">Send GST Work Request</h3>
+            <p class="text-xs text-slate-500 mt-1 mb-4">Sending request to <strong id="reqTargetProName" class="text-teal-600">GST Professional</strong>.</p>
+
+            <form onsubmit="handleSendWorkRequest(event)" class="space-y-4">
+                <input type="hidden" id="reqTargetProId">
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-1">Service Required *</label>
+                    <select id="reqServiceType" required class="w-full px-3.5 py-2.5 border border-slate-300 rounded-xl text-sm focus:outline-none focus:border-teal-500">
+                        <option value="Monthly GST Return Filing (GSTR-1 & 3B)">Monthly GST Return Filing (GSTR-1 & 3B)</option>
+                        <option value="New GST Registration">New GST Registration</option>
+                        <option value="GST Audit / Notice Reply">GST Audit / Notice Reply</option>
+                        <option value="GST Reconciliation & Accounting">GST Reconciliation & Accounting</option>
+                    </select>
+                </div>
+
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-1">Requirement Details *</label>
+                    <textarea id="reqMessage" rows="3" required placeholder="Share details about your business turnover, filing period, or GST support needed..." class="w-full px-3.5 py-2 border border-slate-300 rounded-xl text-sm focus:outline-none focus:border-teal-500"></textarea>
+                </div>
+
+                <button type="submit" class="w-full py-3 bg-teal-500 hover:bg-teal-600 text-white font-bold rounded-xl text-sm shadow-md transition-colors">
+                    Submit Work Request →
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- ==================== MODAL 5: UPLOAD GST DOCUMENT (PRO -> SPECIFIC CLIENT FOLDER) ==================== -->
+    <div id="uploadDocModal" class="hidden fixed inset-0 z-50 bg-navy-950/70 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl relative fade-in">
+            <button onclick="closeModal('uploadDocModal')" class="absolute top-4 right-4 w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-600 flex items-center justify-center">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+
+            <h3 class="text-lg font-extrabold text-navy-900">Save Document to Client Folder</h3>
+            <p class="text-xs text-slate-500 mt-1 mb-4">This document will be stored inside <strong id="uploadTargetClientLabel" class="text-teal-600">the client's folder</strong> and synced directly with their portal account.</p>
+
+            <form onsubmit="handleUploadDocument(event)" class="space-y-4">
+                <input type="hidden" id="docTargetClientId">
+                <div class="bg-slate-50 border border-slate-200 rounded-xl p-3 flex items-center gap-3">
+                    <div class="w-9 h-9 rounded-lg bg-navy-900 text-white flex items-center justify-center text-sm shrink-0">
+                        <i class="fa-solid fa-folder-closed"></i>
+                    </div>
+                    <div>
+                        <p class="text-[10px] font-bold uppercase text-slate-400">Target Client Folder</p>
+                        <p class="text-xs font-extrabold text-navy-900" id="docClientDisplay">Verma Traders & Co.</p>
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-1">Document Title *</label>
+                    <input type="text" id="docTitleInput" required placeholder="e.g., GSTR-3B Return Acknowledgement - Nov" class="w-full px-3.5 py-2.5 border border-slate-300 rounded-xl text-sm focus:outline-none focus:border-teal-500">
+                </div>
+
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-1">Document Category *</label>
+                    <select id="docCategoryInput" required class="w-full px-3.5 py-2.5 border border-slate-300 rounded-xl text-sm focus:outline-none focus:border-teal-500">
+                        <option value="GST Registration Certificate">GST Registration Certificate</option>
+                        <option value="GSTR-3B Filed Summary">GSTR-3B Filed Summary</option>
+                        <option value="GSTR-1 Sales Report">GSTR-1 Sales Report</option>
+                        <option value="GST Challan / Tax Receipt">GST Challan / Tax Receipt</option>
+                    </select>
+                </div>
+
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-1">Select File (PDF / Image)</label>
+                    <input type="file" id="docFileInput" accept=".pdf,.png,.jpg,.jpeg" class="w-full text-xs text-slate-500 file:mr-3 file:py-2 file:px-4 file:rounded-lg file:border-0 file:text-xs file:font-bold file:bg-teal-50 file:text-teal-700 hover:file:bg-teal-100">
+                </div>
+
+                <button type="submit" class="w-full py-3 bg-navy-900 hover:bg-navy-800 text-white font-bold rounded-xl text-sm shadow-md transition-colors">
+                    Save in Client Folder
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- ==================== MODAL 6: ADD PENDING WORK TASK (PRO) ==================== -->
+    <div id="addTaskModal" class="hidden fixed inset-0 z-50 bg-navy-950/70 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl relative fade-in">
+            <button onclick="closeModal('addTaskModal')" class="absolute top-4 right-4 w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-600 flex items-center justify-center">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+
+            <h3 class="text-lg font-extrabold text-navy-900">Add Client GST Work / Task</h3>
+            <p class="text-xs text-slate-500 mt-1 mb-4">Create a compliance task and due date to track pending GST filings.</p>
+
+            <form onsubmit="handleAddTask(event)" class="space-y-4">
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-1">Select Client *</label>
+                    <select id="taskClientSelect" required class="w-full px-3.5 py-2.5 border border-slate-300 rounded-xl text-sm focus:outline-none focus:border-teal-500"></select>
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-1">Task / Filing Description *</label>
+                    <input type="text" id="taskTitleInput" required placeholder="e.g., GSTR-1 Monthly Filing" class="w-full px-3.5 py-2.5 border border-slate-300 rounded-xl text-sm focus:outline-none focus:border-teal-500">
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-1">Due Date *</label>
+                    <input type="date" id="taskDueDateInput" required class="w-full px-3.5 py-2.5 border border-slate-300 rounded-xl text-sm focus:outline-none focus:border-teal-500">
+                </div>
+                <button type="submit" class="w-full py-3 bg-teal-500 hover:bg-teal-600 text-white font-bold rounded-xl text-sm shadow-md">
+                    Save Pending Task
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- ==================== MODAL 7: DOCUMENT VIEWER / PREVIEW ==================== -->
+    <div id="docViewerModal" class="hidden fixed inset-0 z-50 bg-navy-950/75 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-white rounded-2xl max-w-xl w-full p-6 shadow-2xl relative fade-in">
+            <button onclick="closeModal('docViewerModal')" class="absolute top-4 right-4 w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-600 flex items-center justify-center">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+
+            <div class="flex items-center gap-3 mb-4">
+                <div class="w-10 h-10 rounded-xl bg-teal-50 text-teal-600 flex items-center justify-center text-lg">
+                    <i class="fa-solid fa-file-pdf"></i>
+                </div>
+                <div>
+                    <h3 class="text-base font-extrabold text-navy-900" id="viewerDocTitle">Document Preview</h3>
+                    <p class="text-xs text-slate-500" id="viewerDocMeta">Uploaded on Dec 05, 2026</p>
+                </div>
+            </div>
+
+            <!-- Official GST Document Preview Card -->
+            <div class="border-2 border-dashed border-slate-300 rounded-xl p-4 sm:p-5 bg-slate-50 text-slate-700 space-y-3 text-xs">
+                <div class="flex justify-between items-center border-b border-slate-200 pb-2 font-mono">
+                    <span class="font-bold text-navy-900">SAS GST CONNECT • DOCUMENT VAULT RECORD</span>
+                    <span class="text-teal-600 font-bold" id="viewerSourceBadge">VERIFIED COPY</span>
+                </div>
+
+                <!-- Actual Uploaded File Preview Container (Image / PDF / File Info) -->
+                <div id="viewerActualFileBox" class="bg-white border border-slate-200 rounded-xl p-3 flex flex-col items-center justify-center min-h-[140px]">
+                    <img id="viewerPreviewImage" src="" alt="Uploaded Document Preview" class="hidden max-h-72 w-auto rounded-lg border border-slate-200 object-contain">
+                    <iframe id="viewerPreviewPdf" src="" class="hidden w-full h-72 rounded-lg border border-slate-200" title="PDF Document Preview"></iframe>
+                    <div id="viewerFileMetaFallback" class="text-center py-3 space-y-1">
+                        <i class="fa-solid fa-file-lines text-2xl text-teal-600"></i>
+                        <p class="font-bold text-navy-900" id="viewerOriginalFileName">No external file attached</p>
+                        <p class="text-[11px] text-slate-400" id="viewerOriginalFileType">Record entry</p>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 pt-1 font-mono">
+                    <div><span class="text-slate-400">Category:</span> <strong id="viewerDocCat">GST Return</strong></div>
+                    <div><span class="text-slate-400">Status:</span> <strong class="text-emerald-600">STORED & VERIFIED</strong></div>
+                    <div><span class="text-slate-400">Client Entity:</span> <strong id="viewerClientName">Verma Traders & Co.</strong></div>
+                    <div><span class="text-slate-400">Uploaded By:</span> <strong id="viewerProName">CA Rahul Sharma</strong></div>
+                </div>
+                <div class="bg-white p-3 rounded border border-slate-200 mt-2 text-[11px] text-slate-600 leading-relaxed font-mono" id="viewerDocSummary">
+                    This document is securely archived in SAS GST Connect for compliance reference.
+                </div>
+            </div>
+
+            <div class="mt-5 flex justify-end gap-3">
+                <button onclick="closeModal('docViewerModal')" class="px-4 py-2 text-xs font-bold text-slate-600 bg-slate-100 hover:bg-slate-200 rounded-xl">
+                    Close
+                </button>
+                <button onclick="downloadSimulatedDoc()" class="px-4 py-2 text-xs font-bold text-white bg-teal-500 hover:bg-teal-600 rounded-xl flex items-center gap-2">
+                    <i class="fa-solid fa-download"></i> <span id="downloadBtnLabel">Download File</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== FOOTER ==================== -->
+    <footer class="bg-navy-900 text-white py-10 px-4 text-center mt-auto">
+        <div class="max-w-4xl mx-auto space-y-2">
+            <h2 class="text-lg font-extrabold tracking-wide">SAS GST CONNECT</h2>
+            <p class="text-xs text-slate-300">Connecting GST professionals and businesses through one unified platform.</p>
+            <p class="text-[11px] text-slate-400 pt-1">Independent service platform. Not affiliated with the Government of India, GSTN, or any tax authority.</p>
+        </div>
+        <div class="border-t border-slate-800 mt-6 pt-5 text-xs text-slate-400">
+            © 2026 SAS GST Connect. All Rights Reserved.
+        </div>
+    </footer>
+
+    <!-- ==================== APPLICATION LOGIC (JAVASCRIPT) ==================== -->
+    <script>
+        // ------------------------------------------------------------------
+        // 1. INITIAL SAMPLE DATA & LOCALSTORAGE STATE MANAGEMENT
+        // ------------------------------------------------------------------
+        const STORAGE_KEY = 'sas_gst_connect_en_v2';
+
+        const defaultData = {
+            professionals: [
+                {
+                    id: 'pro_1',
+                    email: 'rahul.ca@example.com',
+                    name: 'CA Rahul Sharma',
+                    city: 'Lucknow',
+                    phone: '9839012345',
+                    expertise: 'GST Return Filing',
+                    experience: '8 Years',
+                    bio: 'Chartered Accountant specializing in monthly GSTR-1, GSTR-3B, and annual GST reconciliations.'
+                },
+                {
+                    id: 'pro_2',
+                    email: 'priya.tax@example.com',
+                    name: 'Adv. Priya Gupta',
+                    city: 'Delhi',
+                    phone: '9811054321',
+                    expertise: 'GST Audit & Notice',
+                    experience: '6 Years',
+                    bio: 'GST Tax Practitioner handling department notices, GST registrations, and compliance audits.'
+                },
+                {
+                    id: 'pro_3',
+                    email: 'ankit.gst@example.com',
+                    name: 'Ankit Tiwari (GSTP)',
+                    city: 'Kanpur',
+                    phone: '9415098765',
+                    expertise: 'GST Registration',
+                    experience: '5 Years',
+                    bio: 'Fast GST registration, e-Way bill setup, and complete accounting support for MSMEs.'
+                }
+            ],
+            clients: [
+                {
+                    id: 'cli_1',
+                    email: 'amit.verma@example.com',
+                    name: 'Amit Verma',
+                    businessName: 'Verma Traders & Co.',
+                    city: 'Lucknow',
+                    phone: '9935011223',
+                    gstin: '09AABCV1234F1Z5',
+                    requirement: 'Monthly GST Filing & Compliance',
+                    addedByProId: null
+                },
+                {
+                    id: 'cli_2',
+                    email: 'neha.enterprise@example.com',
+                    name: 'Neha Kapoor',
+                    businessName: 'Kapoor Fashion Studio',
+                    city: 'Delhi',
+                    phone: '9871044556',
+                    gstin: '07AAECK5678M1Z2',
+                    requirement: 'New GST Registration & Return Filing',
+                    addedByProId: null
+                }
+            ],
+            requests: [
+                {
+                    id: 'req_101',
+                    clientId: 'cli_1',
+                    proId: 'pro_1',
+                    serviceType: 'Monthly GST Return Filing (GSTR-1 & 3B)',
+                    message: 'We require ongoing monthly GSTR-1 and GSTR-3B filing support for our wholesale trading business.',
+                    status: 'accepted',
+                    date: '2026-12-01'
+                },
+                {
+                    id: 'req_102',
+                    clientId: 'cli_2',
+                    proId: 'pro_1',
+                    serviceType: 'GST Notice / Audit Reply',
+                    message: 'Need assistance preparing a formal reply to an ITC mismatch notice for FY 2024-25.',
+                    status: 'pending',
+                    date: '2026-12-04'
+                }
+            ],
+            tasks: [
+                {
+                    id: 'tsk_1',
+                    proId: 'pro_1',
+                    clientId: 'cli_1',
+                    title: 'GSTR-1 Sales Return Filing (Nov 2026)',
+                    dueDate: '2026-12-11',
+                    status: 'pending'
+                },
+                {
+                    id: 'tsk_2',
+                    proId: 'pro_1',
+                    clientId: 'cli_1',
+                    title: 'GSTR-3B Tax Payment & Summary (Oct 2026)',
+                    dueDate: '2026-11-20',
+                    status: 'done'
+                }
+            ],
+            documents: [
+                {
+                    id: 'doc_1',
+                    clientId: 'cli_1',
+                    proId: 'pro_1',
+                    uploadedByRole: 'professional',
+                    uploaderName: 'CA Rahul Sharma',
+                    title: 'GST Registration Certificate (REG-06)',
+                    category: 'GST Registration Certificate',
+                    date: '2026-10-15',
+                    summary: 'Official GSTIN Registration Certificate verified for Verma Traders & Co. Active taxpayer status confirmed.'
+                },
+                {
+                    id: 'doc_2',
+                    clientId: 'cli_1',
+                    proId: 'pro_1',
+                    uploadedByRole: 'professional',
+                    uploaderName: 'CA Rahul Sharma',
+                    title: 'GSTR-3B Filed Acknowledgement - Oct 2026',
+                    category: 'GSTR-3B Filed Summary',
+                    date: '2026-11-19',
+                    summary: 'Monthly GSTR-3B return successfully filed. Input Tax Credit (ITC) reconciled with GSTR-2B.'
+                },
+                {
+                    id: 'doc_3',
+                    clientId: 'cli_1',
+                    proId: null,
+                    uploadedByRole: 'client',
+                    uploaderName: 'Amit Verma (Self)',
+                    title: 'Purchase Invoice Register - Nov 2026',
+                    category: 'Tax Invoice / Purchase Register',
+                    date: '2026-12-02',
+                    summary: 'Client-uploaded B2B purchase invoice summary for November 2026 ITC claim verification.'
+                }
+            ]
+        };
+
+        let db = JSON.parse(localStorage.getItem(STORAGE_KEY)) || defaultData;
+        function saveDB() {
+            try {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(db));
+            } catch (err) {
+                showToast('Storage Limit Reached', 'File size is too large for browser storage. Try a smaller file or keep existing records.', 'error');
+            }
+        }
+        if (!localStorage.getItem(STORAGE_KEY)) saveDB();
+
+        // ------------------------------------------------------------------
+        // 2. RUNTIME STATE, TOAST, MODAL & NAVIGATION HELPERS
+        // ------------------------------------------------------------------
+        let currentUser = null;
+        let activeViewingDoc = null;
+        let expandedClientFolderId = null;
+        let authState = {
+            mode: 'register',
+            role: 'professional',
+            email: '',
+            generatedOtp: ''
+        };
+
+        function showToast(title, message, type = 'info') {
+            const container = document.getElementById('toastContainer');
+            if (!container) return;
+
+            const styleMap = {
+                success: { bg: 'bg-emerald-50 border-emerald-200 text-emerald-900', icon: 'fa-circle-check text-emerald-600' },
+                error: { bg: 'bg-rose-50 border-rose-200 text-rose-900', icon: 'fa-circle-exclamation text-rose-600' },
+                info: { bg: 'bg-white border-slate-200 text-navy-900', icon: 'fa-circle-info text-teal-500' }
+            };
+            const theme = styleMap[type] || styleMap.info;
+
+            const toast = document.createElement('div');
+            toast.className = `pointer-events-auto border rounded-xl p-3.5 shadow-lg flex items-start gap-3 fade-in ${theme.bg}`;
+            toast.innerHTML = `
+                <i class="fa-solid ${theme.icon} text-base mt-0.5 shrink-0"></i>
+                <div class="flex-1 min-w-0">
+                    <p class="text-xs font-extrabold">${title}</p>
+                    <p class="text-[11px] opacity-85 mt-0.5 leading-snug">${message}</p>
+                </div>
+                <button onclick="this.parentElement.remove()" class="text-slate-400 hover:text-slate-700 text-xs shrink-0">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            `;
+            container.appendChild(toast);
+
+            setTimeout(() => {
+                if (toast.parentElement) toast.remove();
+            }, 4500);
+        }
+
+        function openModal(modalId) {
+            const modal = document.getElementById(modalId);
+            if (modal) modal.classList.remove('hidden');
+        }
+
+        function closeModal(modalId) {
+            const modal = document.getElementById(modalId);
+            if (modal) modal.classList.add('hidden');
+        }
+
+        function showView(viewId) {
+            ['landingView', 'proDashboardView', 'clientDashboardView'].forEach(id => {
+                const el = document.getElementById(id);
+                if (el) {
+                    if (id === viewId) el.classList.remove('hidden');
+                    else el.classList.add('hidden');
+                }
+            });
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function goHome() {
+            if (currentUser) {
+                if (currentUser.role === 'professional') {
+                    renderProDashboard();
+                    showView('proDashboardView');
+                } else {
+                    renderClientDashboard();
+                    showView('clientDashboardView');
+                }
+            } else {
+                renderPublicDirectory();
+                showView('landingView');
+            }
+        }
+
+        function populateCityDropdowns() {
+            const cities = [...new Set(db.professionals.map(p => p.city).filter(Boolean))].sort();
+            ['publicCityFilter', 'clientProCityFilter'].forEach(selectId => {
+                const select = document.getElementById(selectId);
+                if (!select) return;
+                const currentVal = select.value;
+                select.innerHTML = `<option value="">All Cities</option>` +
+                    cities.map(city => `<option value="${city}">${city}</option>`).join('');
+                if (cities.includes(currentVal)) select.value = currentVal;
+            });
+        }
+
+        // Helper to read uploaded file as Data URL so real images/PDFs can be previewed & downloaded
+        function readFileAsDataUrl(file) {
+            return new Promise((resolve, reject) => {
+                if (!file) {
+                    resolve(null);
+                    return;
+                }
+                const reader = new FileReader();
+                reader.onload = () => resolve({
+                    name: file.name,
+                    type: file.type || 'application/octet-stream',
+                    size: file.size,
+                    dataUrl: reader.result
+                });
+                reader.onerror = () => reject(new Error('Failed to read uploaded file'));
+                reader.readAsDataURL(file);
+            });
+        }
+
+        function renderPublicDirectory() {
+            populateCityDropdowns();
+            const searchInput = document.getElementById('publicSearchInput');
+            const cityFilter = document.getElementById('publicCityFilter');
+            const grid = document.getElementById('publicDirectoryGrid');
+            if (!grid) return;
+
+            const q = (searchInput ? searchInput.value : '').toLowerCase();
+            const city = cityFilter ? cityFilter.value : '';
+
+            const filtered = db.professionals.filter(pro => {
+                const matchesText = pro.name.toLowerCase().includes(q) ||
+                    pro.city.toLowerCase().includes(q) ||
+                    pro.expertise.toLowerCase().includes(q);
+                const matchesCity = !city || pro.city === city;
+                return matchesText && matchesCity;
+            });
+
+            if (filtered.length === 0) {
+                grid.innerHTML = `<div class="col-span-full text-center py-8 text-sm text-slate-500">No GST Professionals found matching your search.</div>`;
+                return;
+            }
+
+            grid.innerHTML = filtered.map(pro => `
+                <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm hover:shadow-md transition-all flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between gap-2 mb-3">
+                            <span class="px-2.5 py-1 bg-teal-50 text-teal-700 text-[11px] font-bold rounded-md">${pro.expertise}</span>
+                            <span class="text-xs font-semibold text-slate-500"><i class="fa-solid fa-location-dot text-teal-500 mr-1"></i>${pro.city}</span>
+                        </div>
+                        <h3 class="text-lg font-extrabold text-navy-900">${pro.name}</h3>
+                        <p class="text-xs text-slate-500 font-medium mt-0.5">Experience: ${pro.experience}</p>
+                        <p class="text-xs text-slate-600 mt-3 leading-relaxed">${pro.bio}</p>
+                    </div>
+                    <button onclick="openAuthModal('login', 'client')" class="mt-5 w-full py-2.5 bg-navy-900 hover:bg-teal-500 text-white font-bold text-xs rounded-xl transition-colors">
+                        Client Login to Connect →
+                    </button>
+                </div>
+            `).join('');
+        }
+
+        // ------------------------------------------------------------------
+        // 4. REGISTER-FIRST & EMAIL OTP AUTHENTICATION FLOW
+        // ------------------------------------------------------------------
+        function openAuthModal(mode = 'register', role = 'professional') {
+            setAuthMode(mode);
+            setAuthRole(role);
+            openModal('authModal');
+        }
+
+        function setAuthMode(mode) {
+            authState.mode = mode;
+            const regBtn = document.getElementById('authModeRegisterBtn');
+            const loginBtn = document.getElementById('authModeLoginBtn');
+            const panelReg = document.getElementById('authPanelRegister');
+            const panelLoginEmail = document.getElementById('authPanelLoginEmail');
+            const panelLoginOtp = document.getElementById('authPanelLoginOTP');
+            const alertBox = document.getElementById('notRegisteredAlert');
+
+            if (alertBox) alertBox.classList.add('hidden');
+            panelLoginOtp.classList.add('hidden');
+
+            if (mode === 'register') {
+                regBtn.classList.add('border-teal-500', 'text-teal-600');
+                regBtn.classList.remove('border-transparent', 'text-slate-400');
+                loginBtn.classList.remove('border-teal-500', 'text-teal-600');
+                loginBtn.classList.add('border-transparent', 'text-slate-400');
+
+                panelReg.classList.remove('hidden');
+                panelLoginEmail.classList.add('hidden');
+            } else {
+                loginBtn.classList.add('border-teal-500', 'text-teal-600');
+                loginBtn.classList.remove('border-transparent', 'text-slate-400');
+                regBtn.classList.remove('border-teal-500', 'text-teal-600');
+                regBtn.classList.add('border-transparent', 'text-slate-400');
+
+                panelReg.classList.add('hidden');
+                panelLoginEmail.classList.remove('hidden');
+            }
+            updateAuthRoleUI();
+        }
+
+        function setAuthRole(role) {
+            authState.role = role;
+            const alertBox = document.getElementById('notRegisteredAlert');
+            if (alertBox) alertBox.classList.add('hidden');
+            updateAuthRoleUI();
+        }
+
+        function updateAuthRoleUI() {
+            const proBtn = document.getElementById('authRoleProBtn');
+            const cliBtn = document.getElementById('authRoleClientBtn');
+            const regTitle = document.getElementById('regPanelTitle');
+            const loginTitle = document.getElementById('loginPanelTitle');
+            const dynamicFields = document.getElementById('regDynamicFields');
+            const demoContainer = document.getElementById('quickDemoButtons');
+
+            if (authState.role === 'professional') {
+                proBtn.className = 'flex-1 py-2 text-xs font-bold rounded-lg transition-all bg-navy-900 text-white shadow-sm';
+                cliBtn.className = 'flex-1 py-2 text-xs font-bold rounded-lg transition-all text-slate-600 hover:text-navy-900';
+                regTitle.textContent = 'GST Professional Registration';
+                loginTitle.textContent = 'GST Professional Login';
+
+                dynamicFields.innerHTML = `
+                    <div class="grid grid-cols-2 gap-3">
+                        <div>
+                            <label class="block text-xs font-bold text-slate-700 mb-1">Primary Expertise *</label>
+                            <select id="regExpertise" required class="w-full px-3 py-2 border border-slate-300 rounded-xl text-sm focus:outline-none focus:border-teal-500">
+                                <option value="GST Return Filing">GST Return Filing</option>
+                                <option value="GST Registration">GST Registration</option>
+                                <option value="GST Audit & Notice">GST Audit & Notice</option>
+                                <option value="Income Tax & Accounting">Income Tax & Accounting</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-slate-700 mb-1">Experience *</label>
+                            <input type="text" id="regExperience" required placeholder="e.g., 5 Years" class="w-full px-3.5 py-2 border border-slate-300 rounded-xl text-sm focus:outline-none focus:border-teal-500">
+                        </div>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 mb-1">Short Professional Bio</label>
+                        <textarea id="regBio" rows="2" placeholder="Describe your GST & tax practice..." class="w-full px-3.5 py-2 border border-slate-300 rounded-xl text-sm focus:outline-none focus:border-teal-500"></textarea>
+                    </div>
+                `;
+
+                demoContainer.innerHTML = db.professionals.slice(0, 2).map(p => `
+                    <button type="button" onclick="fillDemoLogin('${p.email}')" class="px-2.5 py-1 bg-slate-100 hover:bg-teal-50 text-navy-900 hover:text-teal-700 border border-slate-200 rounded-lg text-[11px] font-semibold">
+                        ${p.name} (${p.email})
+                    </button>
+                `).join('');
+            } else {
+                cliBtn.className = 'flex-1 py-2 text-xs font-bold rounded-lg transition-all bg-teal-500 text-white shadow-sm';
+                proBtn.className = 'flex-1 py-2 text-xs font-bold rounded-lg transition-all text-slate-600 hover:text-navy-900';
+                regTitle.textContent = 'GST Client / Business Registration';
+                loginTitle.textContent = 'GST Client Login';
+
+                dynamicFields.innerHTML = `
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 mb-1">Business / Firm Name *</label>
+                        <input type="text" id="regBusinessName" required placeholder="e.g., Sharma Enterprises" class="w-full px-3.5 py-2 border border-slate-300 rounded-xl text-sm focus:outline-none focus:border-teal-500">
+                    </div>
+                    <div class="grid grid-cols-2 gap-3">
+                        <div>
+                            <label class="block text-xs font-bold text-slate-700 mb-1">GSTIN (Optional)</label>
+                            <input type="text" id="regGstin" placeholder="09ABCDE1234F1Z5" class="w-full px-3.5 py-2 border border-slate-300 rounded-xl text-sm uppercase focus:outline-none focus:border-teal-500">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-slate-700 mb-1">Primary Requirement *</label>
+                            <select id="regRequirement" required class="w-full px-3 py-2 border border-slate-300 rounded-xl text-sm focus:outline-none focus:border-teal-500">
+                                <option value="Monthly GST Return Filing">Monthly GST Filing</option>
+                                <option value="New GST Registration">New GST Registration</option>
+                                <option value="GST Audit / Notice">GST Audit / Notice</option>
+                                <option value="Document Vault & Compliance">Document Vault</option>
+                            </select>
+                        </div>
+                    </div>
+                `;
+
+                demoContainer.innerHTML = db.clients.slice(0, 2).map(c => `
+                    <button type="button" onclick="fillDemoLogin('${c.email}')" class="px-2.5 py-1 bg-slate-100 hover:bg-teal-50 text-navy-900 hover:text-teal-700 border border-slate-200 rounded-lg text-[11px] font-semibold">
+                        ${c.businessName} (${c.email})
+                    </button>
+                `).join('');
+            }
+        }
+
+        function handleCompleteRegistration(e) {
+            e.preventDefault();
+            const name = document.getElementById('regName').value.trim();
+            const email = document.getElementById('regEmail').value.trim().toLowerCase();
+            const phone = document.getElementById('regPhone').value.trim();
+            const city = document.getElementById('regCity').value.trim();
+
+            if (authState.role === 'professional') {
+                const exists = db.professionals.find(p => p.email.toLowerCase() === email);
+                if (exists) {
+                    showToast('Already Registered', 'This email is already registered as a GST Professional. Please log in.', 'error');
+                    setAuthMode('login');
+                    document.getElementById('loginEmailInput').value = email;
+                    return;
+                }
+                const expertise = document.getElementById('regExpertise').value;
+                const experience = document.getElementById('regExperience').value.trim();
+                const bio = document.getElementById('regBio').value.trim() || `Experienced GST Practitioner offering ${expertise} services in ${city}.`;
+
+                const newPro = {
+                    id: 'pro_' + Date.now(),
+                    email,
+                    name,
+                    city,
+                    phone,
+                    expertise,
+                    experience,
+                    bio
+                };
+                db.professionals.push(newPro);
+                saveDB();
+                renderPublicDirectory();
+            } else {
+                const businessName = document.getElementById('regBusinessName').value.trim();
+                const gstin = document.getElementById('regGstin').value.trim().toUpperCase();
+                const requirement = document.getElementById('regRequirement').value;
+
+                // Check if this client was already added manually by a GST Professional
+                const existingClient = db.clients.find(c => c.email.toLowerCase() === email);
+                if (existingClient) {
+                    if (!existingClient.addedByProId) {
+                        showToast('Already Registered', 'This email is already registered as a GST Client. Please log in.', 'error');
+                        setAuthMode('login');
+                        document.getElementById('loginEmailInput').value = email;
+                        return;
+                    }
+                    // Upgrade pre-added client record while keeping the exact same clientId, tasks & folder documents intact
+                    existingClient.name = name;
+                    existingClient.businessName = businessName;
+                    existingClient.city = city;
+                    existingClient.phone = phone;
+                    if (gstin) existingClient.gstin = gstin;
+                    existingClient.requirement = requirement;
+                    existingClient.addedByProId = null; // Now self-registered & active on portal
+                    saveDB();
+                } else {
+                    const newClient = {
+                        id: 'cli_' + Date.now(),
+                        email,
+                        name,
+                        businessName,
+                        city,
+                        phone,
+                        gstin,
+                        requirement,
+                        addedByProId: null
+                    };
+                    db.clients.push(newClient);
+                    saveDB();
+                }
+            }
+
+            // Clear registration inputs & switch directly to Login with email pre-filled
+            e.target.reset();
+            setAuthMode('login');
+            document.getElementById('loginEmailInput').value = email;
+            showToast(
+                'Registration Successful!',
+                'Your account has been created. Any documents uploaded for your email are linked to your vault.',
+                'success'
+            );
+        }
+
+        function fillDemoLogin(email) {
+            document.getElementById('loginEmailInput').value = email;
+        }
+
+        function switchToRegisterWithEmail() {
+            const email = document.getElementById('loginEmailInput').value.trim();
+            setAuthMode('register');
+            if (email) document.getElementById('regEmail').value = email;
+        }
+
+        function handleSendOTP(e) {
+            e.preventDefault();
+            const email = document.getElementById('loginEmailInput').value.trim().toLowerCase();
+            const alertBox = document.getElementById('notRegisteredAlert');
+
+            let userProfile = null;
+            if (authState.role === 'professional') {
+                userProfile = db.professionals.find(p => p.email.toLowerCase() === email);
+            } else {
+                userProfile = db.clients.find(c => c.email.toLowerCase() === email && !c.addedByProId);
+            }
+
+            if (!userProfile) {
+                alertBox.classList.remove('hidden');
+                showToast('Registration Required', 'No registered account found for this email under the selected role.', 'error');
+                return;
+            }
+
+            alertBox.classList.add('hidden');
+            authState.email = email;
+            authState.generatedOtp = String(Math.floor(100000 + Math.random() * 900000));
+
+            document.getElementById('displayTargetEmail').textContent = email;
+            document.getElementById('onScreenOtpCode').textContent = authState.generatedOtp;
+            document.getElementById('authOtpInput').value = '';
+
+            document.getElementById('authPanelLoginEmail').classList.add('hidden');
+            document.getElementById('authPanelLoginOTP').classList.remove('hidden');
+
+            showToast('OTP Sent to Email', `Your 6-digit verification code is ${authState.generatedOtp}`, 'info');
+        }
+
+        function backToLoginEmail() {
+            document.getElementById('authPanelLoginOTP').classList.add('hidden');
+            document.getElementById('authPanelLoginEmail').classList.remove('hidden');
+        }
+
+        function autoFillOTP() {
+            document.getElementById('authOtpInput').value = authState.generatedOtp;
+        }
+
+        function handleVerifyOTP(e) {
+            e.preventDefault();
+            const enteredOtp = document.getElementById('authOtpInput').value.trim();
+            if (enteredOtp !== authState.generatedOtp) {
+                showToast('Invalid OTP', 'The verification code you entered does not match. Please try again.', 'error');
+                return;
+            }
+
+            let profile = null;
+            if (authState.role === 'professional') {
+                profile = db.professionals.find(p => p.email.toLowerCase() === authState.email);
+            } else {
+                profile = db.clients.find(c => c.email.toLowerCase() === authState.email);
+            }
+
+            if (!profile) return;
+
+            currentUser = { role: authState.role, profile };
+            closeModal('authModal');
+            updateHeaderForLoggedInUser();
+
+            if (currentUser.role === 'professional') {
+                renderProDashboard();
+                showView('proDashboardView');
+            } else {
+                renderClientDashboard();
+                showView('clientDashboardView');
+            }
+
+            showToast('Login Verified', `Welcome back, ${profile.name}!`, 'success');
+        }
+
+        function updateHeaderForLoggedInUser() {
+            const navLinks = document.getElementById('publicNavLinks');
+            const headerActions = document.getElementById('headerActions');
+
+            if (currentUser) {
+                if (navLinks) navLinks.classList.add('hidden');
+                const badgeLabel = currentUser.role === 'professional' ? 'GST Pro' : 'GST Client';
+                headerActions.innerHTML = `
+                    <span class="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 bg-teal-50 text-teal-700 text-xs font-bold rounded-lg">
+                        <i class="fa-solid fa-circle-check"></i> ${badgeLabel}: ${currentUser.profile.name}
+                    </span>
+                    <button onclick="logoutUser()" class="inline-flex items-center gap-2 px-3.5 py-2 text-xs sm:text-sm font-bold text-rose-600 bg-rose-50 hover:bg-rose-100 rounded-lg transition-colors">
+                        <i class="fa-solid fa-right-from-bracket"></i> Logout
+                    </button>
+                `;
+            } else {
+                if (navLinks) navLinks.classList.remove('hidden');
+                headerActions.innerHTML = `
+                    <button onclick="openAuthModal('login', 'professional')" class="hidden sm:inline-flex items-center gap-2 px-3.5 py-2 text-xs sm:text-sm font-bold text-navy-900 bg-slate-100 hover:bg-slate-200 rounded-lg transition-colors">
+                        <i class="fa-solid fa-right-to-bracket text-teal-500"></i> Login
+                    </button>
+                    <button onclick="openAuthModal('register', 'professional')" class="inline-flex items-center gap-2 px-4 py-2 text-xs sm:text-sm font-bold text-white bg-teal-500 hover:bg-teal-600 rounded-lg shadow-sm transition-colors">
+                        <i class="fa-solid fa-user-plus"></i> Register
+                    </button>
+                `;
+            }
+        }
+
+        function logoutUser() {
+            currentUser = null;
+            expandedClientFolderId = null;
+            updateHeaderForLoggedInUser();
+            renderPublicDirectory();
+            showView('landingView');
+            showToast('Logged Out', 'You have been securely logged out.', 'info');
+        }
+
+        // ------------------------------------------------------------------
+        // 5. GST PROFESSIONAL DASHBOARD LOGIC (PER-CLIENT DOCUMENT FOLDERS)
+        // ------------------------------------------------------------------
+        // 6. GST PROFESSIONAL DASHBOARD LOGIC (PER-CLIENT DOCUMENT FOLDERS)
+        // ------------------------------------------------------------------
+        function getActiveClientsForPro(proId) {
+            const acceptedReqs = db.requests.filter(r => r.proId === proId && r.status === 'accepted');
+            const acceptedClientIds = acceptedReqs.map(r => r.clientId);
+            const proDocClientIds = db.documents.filter(d => d.proId === proId).map(d => d.clientId);
+            const proTaskClientIds = db.tasks.filter(t => t.proId === proId).map(t => t.clientId);
+
+            return db.clients.filter(c =>
+                acceptedClientIds.includes(c.id) ||
+                c.addedByProId === proId ||
+                proDocClientIds.includes(c.id) ||
+                proTaskClientIds.includes(c.id)
+            );
+        }
+
+        function switchProTab(tabName) {
+            ['requests', 'clients'].forEach(t => {
+                document.getElementById(`proTab-${t}`).classList.add('hidden');
+                const btn = document.getElementById(`proTabBtn-${t}`);
+                btn.classList.remove('border-teal-500', 'text-teal-600');
+                btn.classList.add('border-transparent', 'text-slate-500');
+            });
+            document.getElementById(`proTab-${tabName}`).classList.remove('hidden');
+            const activeBtn = document.getElementById(`proTabBtn-${tabName}`);
+            activeBtn.classList.remove('border-transparent', 'text-slate-500');
+            activeBtn.classList.add('border-teal-500', 'text-teal-600');
+        }
+
+        function toggleClientFolder(clientId) {
+            expandedClientFolderId = expandedClientFolderId === clientId ? null : clientId;
+            renderProDashboard();
+        }
+
+        function renderProDashboard() {
+            const pro = currentUser.profile;
+            document.getElementById('proWelcomeName').textContent = `Welcome, ${pro.name}`;
+            document.getElementById('proWelcomeMeta').textContent = `Expertise: ${pro.expertise} • City: ${pro.city} • Experience: ${pro.experience}`;
+
+            const myRequests = db.requests.filter(r => r.proId === pro.id);
+            const newPendingReqs = myRequests.filter(r => r.status === 'pending');
+            const activeClients = getActiveClientsForPro(pro.id);
+
+            const myTasks = db.tasks.filter(t => t.proId === pro.id);
+            const pendingTasksCount = myTasks.filter(t => t.status === 'pending').length;
+
+            // Update Stats
+            document.getElementById('statNewRequests').textContent = newPendingReqs.length;
+            document.getElementById('badgeNewReq').textContent = newPendingReqs.length;
+            document.getElementById('statActiveClients').textContent = activeClients.length;
+            document.getElementById('statPendingTasks').textContent = pendingTasksCount;
+
+            // 1. Render Incoming Requests
+            const reqContainer = document.getElementById('proRequestsList');
+            if (myRequests.length === 0) {
+                reqContainer.innerHTML = `<div class="col-span-full bg-white p-8 rounded-2xl border border-slate-200 text-center text-sm text-slate-500">No incoming client requests at the moment.</div>`;
+            } else {
+                reqContainer.innerHTML = myRequests.map(req => {
+                    const client = db.clients.find(c => c.id === req.clientId) || { name: 'Client', businessName: 'Business', city: '' };
+                    const isPending = req.status === 'pending';
+                    const statusBadge = isPending
+                        ? 'bg-amber-100 text-amber-800'
+                        : (req.status === 'accepted' ? 'bg-emerald-100 text-emerald-800' : 'bg-rose-100 text-rose-800');
+
+                    return `
+                        <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm flex flex-col justify-between">
+                            <div>
+                                <div class="flex items-center justify-between gap-2 mb-2">
+                                    <span class="px-2.5 py-1 text-[11px] font-bold rounded-md ${statusBadge}">${req.status.toUpperCase()}</span>
+                                    <span class="text-xs text-slate-400">${req.date}</span>
+                                </div>
+                                <h4 class="font-extrabold text-navy-900 text-base">${req.serviceType}</h4>
+                                <p class="text-xs font-bold text-teal-600 mt-0.5">${client.businessName} • ${client.name} (${client.city})</p>
+                                <p class="text-xs text-slate-600 mt-2.5 bg-slate-50 p-3 rounded-xl border border-slate-100">"${req.message}"</p>
+                            </div>
+                            ${isPending ? `
+                                <div class="flex gap-2 mt-4 pt-3 border-t border-slate-100">
+                                    <button onclick="respondToRequest('${req.id}', 'accepted')" class="flex-1 py-2 bg-teal-500 hover:bg-teal-600 text-white text-xs font-bold rounded-xl transition-colors">
+                                        <i class="fa-solid fa-check mr-1"></i> Accept Client
+                                    </button>
+                                    <button onclick="respondToRequest('${req.id}', 'declined')" class="px-4 py-2 bg-slate-100 hover:bg-rose-100 text-slate-600 hover:text-rose-700 text-xs font-bold rounded-xl transition-colors">
+                                        Decline
+                                    </button>
+                                </div>
+                            ` : ''}
+                        </div>
+                    `;
+                }).join('');
+            }
+
+            // 2. Render Active Clients List with Integrated Per-Client Document Folder
+            const clientsContainer = document.getElementById('proActiveClientsList');
+            if (activeClients.length === 0) {
+                clientsContainer.innerHTML = `<p class="text-xs text-slate-500 py-4 text-center">No active clients yet. Accept incoming requests or click "+ Add Client" to add your clients directly.</p>`;
+            } else {
+                clientsContainer.innerHTML = activeClients.map(c => {
+                    // Fetch all GST documents strictly belonging to this specific client
+                    const clientDocs = db.documents.filter(d => d.clientId === c.id);
+                    const isExpanded = expandedClientFolderId === c.id;
+
+                    const folderDocsHtml = clientDocs.length === 0
+                        ? `<p class="text-[11px] text-slate-400 italic py-2 text-center">No GST documents saved in ${c.businessName}'s folder yet.</p>`
+                        : clientDocs.map(doc => {
+                            const isSelf = doc.uploadedByRole === 'client';
+                            return `
+                                <div class="bg-white p-2.5 rounded-lg border border-slate-200 flex items-center justify-between gap-2">
+                                    <div class="min-w-0">
+                                        <div class="flex items-center gap-1.5">
+                                            <i class="fa-solid fa-file-pdf text-rose-500 text-xs shrink-0"></i>
+                                            <p class="text-xs font-bold text-navy-900 truncate">${doc.title}</p>
+                                        </div>
+                                        <p class="text-[10px] text-slate-400 mt-0.5">
+                                            ${doc.category} • ${doc.date} • 
+                                            <span class="${isSelf ? 'text-navy-900 font-semibold' : 'text-teal-600 font-semibold'}">
+                                                ${isSelf ? 'Client Self-Upload' : 'Saved by You'}
+                                            </span>
+                                        </p>
+                                    </div>
+                                    <button onclick="openDocViewer('${doc.id}')" class="px-2.5 py-1.5 bg-slate-100 hover:bg-navy-900 text-navy-900 hover:text-white text-[11px] font-bold rounded-md shrink-0 transition-colors">
+                                        <i class="fa-solid fa-eye"></i> View
+                                    </button>
+                                </div>
+                            `;
+                        }).join('');
+
+                    return `
+                        <div class="p-4 rounded-xl border ${isExpanded ? 'border-teal-400 bg-teal-50/20' : 'border-slate-200 bg-slate-50/70'} transition-all">
+                            <div class="flex items-start justify-between gap-2">
+                                <div>
+                                    <h4 class="font-extrabold text-sm text-navy-900">${c.businessName}</h4>
+                                    <p class="text-xs text-slate-600">${c.name} • ${c.city}</p>
+                                    <p class="text-[10px] text-slate-400 mt-0.5">
+                                        <i class="fa-solid fa-envelope mr-1"></i>${c.email}
+                                        ${c.gstin ? ` • <span class="font-mono">GSTIN: ${c.gstin}</span>` : ''}
+                                    </p>
+                                </div>
+                                <span class="text-[10px] font-bold px-2 py-1 ${c.addedByProId === pro.id ? 'bg-navy-900/10 text-navy-900' : 'bg-teal-50 text-teal-700'} rounded-md whitespace-nowrap">
+                                    ${c.addedByProId === pro.id ? 'Added by You' : 'Portal Client'}
+                                </span>
+                            </div>
+
+                            <!-- Direct Per-Client Folder Actions -->
+                            <div class="flex flex-wrap items-center gap-2 mt-3 pt-3 border-t border-slate-200/80">
+                                <button onclick="openUploadDocModal('${c.id}')" class="flex-1 py-1.5 px-3 bg-navy-900 hover:bg-navy-800 text-white text-xs font-bold rounded-lg transition-colors flex items-center justify-center gap-1.5">
+                                    <i class="fa-solid fa-cloud-arrow-up text-teal-200"></i> + Upload Doc
+                                </button>
+                                <button onclick="toggleClientFolder('${c.id}')" class="flex-1 py-1.5 px-3 ${isExpanded ? 'bg-teal-500 text-white' : 'bg-white hover:bg-teal-50 text-teal-700 border border-teal-200'} text-xs font-bold rounded-lg transition-colors flex items-center justify-center gap-1.5">
+                                    <i class="fa-solid ${isExpanded ? 'fa-folder-open' : 'fa-folder'}"></i> View Docs (${clientDocs.length})
+                                </button>
+                            </div>
+
+                            <!-- Expandable Client-Specific Document Folder -->
+                            ${isExpanded ? `
+                                <div class="mt-3 pt-3 border-t border-teal-200/70 space-y-2 fade-in">
+                                    <div class="flex items-center justify-between">
+                                        <span class="text-[11px] font-extrabold text-navy-900 uppercase tracking-wider">
+                                            <i class="fa-solid fa-folder-open text-teal-600 mr-1"></i> ${c.businessName}'s Saved Documents
+                                        </span>
+                                        <button onclick="openUploadDocModal('${c.id}')" class="text-[11px] font-bold text-teal-600 hover:underline">
+                                            + Add Another
+                                        </button>
+                                    </div>
+                                    <div class="space-y-2">
+                                        ${folderDocsHtml}
+                                    </div>
+                                </div>
+                            ` : ''}
+                        </div>
+                    `;
+                }).join('');
+            }
+
+            // 3. Render Pending Work Tasks
+            const tasksContainer = document.getElementById('proTasksList');
+            if (myTasks.length === 0) {
+                tasksContainer.innerHTML = `<p class="text-xs text-slate-500 py-6 text-center">No pending tasks found. Click "+ Add Work Task" to schedule a compliance filing.</p>`;
+            } else {
+                tasksContainer.innerHTML = myTasks.map(t => {
+                    const client = db.clients.find(c => c.id === t.clientId) || { businessName: 'Client' };
+                    const isDone = t.status === 'done';
+                    return `
+                        <div class="p-3.5 rounded-xl border ${isDone ? 'border-slate-100 bg-slate-50/60' : 'border-rose-200 bg-rose-50/20'} flex items-center justify-between gap-3">
+                            <div>
+                                <span class="text-xs font-bold ${isDone ? 'line-through text-slate-400' : 'text-navy-900'}">${t.title}</span>
+                                <p class="text-[11px] text-slate-500 mt-0.5">Client: <strong>${client.businessName}</strong> • Due Date: ${t.dueDate}</p>
+                            </div>
+                            <button onclick="toggleTaskStatus('${t.id}')" class="px-3 py-1.5 rounded-lg text-[11px] font-bold whitespace-nowrap transition-colors ${isDone ? 'bg-emerald-100 text-emerald-700' : 'bg-amber-100 text-amber-800 hover:bg-emerald-500 hover:text-white'}">
+                                ${isDone ? '<i class="fa-solid fa-check-double mr-1"></i> Completed' : 'Pending (Mark Done)'}
+                            </button>
+                        </div>
+                    `;
+                }).join('');
+            }
+        }
+
+        // Open Add Client Modal for GST Professional
+        function openAddClientModal() {
+            openModal('addClientModal');
+        }
+
+        function handleAddClientDirectly(e) {
+            e.preventDefault();
+            const pro = currentUser.profile;
+            const name = document.getElementById('newCliName').value.trim();
+            const businessName = document.getElementById('newCliBusiness').value.trim();
+            const email = document.getElementById('newCliEmail').value.trim().toLowerCase();
+            const phone = document.getElementById('newCliPhone').value.trim();
+            const city = document.getElementById('newCliCity').value.trim();
+            const gstin = document.getElementById('newCliGstin').value.trim().toUpperCase();
+            const initialTask = document.getElementById('newCliTask').value.trim();
+
+            // Check if client email already exists in system; if so, link to this pro
+            let clientObj = db.clients.find(c => c.email.toLowerCase() === email);
+            if (clientObj) {
+                clientObj.addedByProId = pro.id;
+                if (gstin) clientObj.gstin = gstin;
+            } else {
+                clientObj = {
+                    id: 'cli_' + Date.now(),
+                    email,
+                    name,
+                    businessName,
+                    city,
+                    phone,
+                    gstin,
+                    requirement: initialTask || 'Ongoing GST Compliance',
+                    addedByProId: pro.id
+                };
+                db.clients.push(clientObj);
+            }
+
+            // If an initial pending GST work item was specified, add it to the task tracker
+            if (initialTask) {
+                db.tasks.unshift({
+                    id: 'tsk_' + Date.now(),
+                    proId: pro.id,
+                    clientId: clientObj.id,
+                    title: initialTask,
+                    dueDate: new Date(Date.now() + 7 * 86400000).toISOString().split('T')[0],
+                    status: 'pending'
+                });
+            }
+
+            saveDB();
+            e.target.reset();
+            closeModal('addClientModal');
+            renderProDashboard();
+            switchProTab('clients');
+            showToast('Client Added', `${businessName} has been added to your active client list.`, 'success');
+        }
+
+        function respondToRequest(reqId, newStatus) {
+            const req = db.requests.find(r => r.id === reqId);
+            if (!req) return;
+            req.status = newStatus;
+
+            if (newStatus === 'accepted') {
+                db.tasks.unshift({
+                    id: 'tsk_' + Date.now(),
+                    proId: currentUser.profile.id,
+                    clientId: req.clientId,
+                    title: `${req.serviceType} - Initial Processing`,
+                    dueDate: new Date(Date.now() + 5 * 86400000).toISOString().split('T')[0],
+                    status: 'pending'
+                });
+            }
+
+            saveDB();
+            renderProDashboard();
+            showToast(
+                newStatus === 'accepted' ? 'Client Request Accepted' : 'Request Declined',
+                newStatus === 'accepted' ? 'The client is now listed under My Active Clients.' : 'The work request has been declined.',
+                newStatus === 'accepted' ? 'success' : 'info'
+            );
+        }
+
+        function toggleTaskStatus(taskId) {
+            const task = db.tasks.find(t => t.id === taskId);
+            if (!task) return;
+            task.status = task.status === 'pending' ? 'done' : 'pending';
+            saveDB();
+            renderProDashboard();
+        }
+
+        function openAddTaskModal() {
+            const activeClients = getActiveClientsForPro(currentUser.profile.id);
+            if (activeClients.length === 0) {
+                showToast('No Active Clients', 'Please add a client or accept a client request before creating tasks.', 'error');
+                return;
+            }
+
+            document.getElementById('taskClientSelect').innerHTML = activeClients.map(c => `<option value="${c.id}">${c.businessName} (${c.name})</option>`).join('');
+            document.getElementById('taskDueDateInput').value = new Date(Date.now() + 7 * 86400000).toISOString().split('T')[0];
+            openModal('addTaskModal');
+        }
+
+        function handleAddTask(e) {
+            e.preventDefault();
+            const clientId = document.getElementById('taskClientSelect').value;
+            const title = document.getElementById('taskTitleInput').value.trim();
+            const dueDate = document.getElementById('taskDueDateInput').value;
+
+            db.tasks.unshift({
+                id: 'tsk_' + Date.now(),
+                proId: currentUser.profile.id,
+                clientId,
+                title,
+                dueDate,
+                status: 'pending'
+            });
+            saveDB();
+            closeModal('addTaskModal');
+            document.getElementById('taskTitleInput').value = '';
+            renderProDashboard();
+            switchProTab('clients');
+            showToast('Task Added', 'New GST compliance task has been added.', 'success');
+        }
+
+        function openUploadDocModal(clientId) {
+            const client = db.clients.find(c => c.id === clientId);
+            if (!client) {
+                showToast('Client Not Found', 'Please select a valid client folder.', 'error');
+                return;
+            }
+
+            document.getElementById('docTargetClientId').value = client.id;
+            document.getElementById('uploadTargetClientLabel').textContent = `${client.businessName}'s folder`;
+            document.getElementById('docClientDisplay').textContent = `${client.businessName} (${client.name} • ${client.email})`;
+            const fileInput = document.getElementById('docFileInput');
+            if (fileInput) fileInput.value = '';
+            openModal('uploadDocModal');
+        }
+
+        async function handleUploadDocument(e) {
+            e.preventDefault();
+            const clientId = document.getElementById('docTargetClientId').value;
+            const title = document.getElementById('docTitleInput').value.trim();
+            const category = document.getElementById('docCategoryInput').value;
+            const fileInput = document.getElementById('docFileInput');
+            const selectedFile = fileInput && fileInput.files && fileInput.files[0] ? fileInput.files[0] : null;
+            const targetClient = db.clients.find(c => c.id === clientId);
+
+            if (!targetClient) return;
+
+            let filePayload = null;
+            try {
+                filePayload = await readFileAsDataUrl(selectedFile);
+            } catch (err) {
+                showToast('File Read Error', 'Could not read the selected file.', 'error');
+                return;
+            }
+
+            db.documents.unshift({
+                id: 'doc_' + Date.now(),
+                clientId: targetClient.id,
+                proId: currentUser.profile.id,
+                uploadedByRole: 'professional',
+                uploaderName: currentUser.profile.name,
+                title,
+                category,
+                date: new Date().toISOString().split('T')[0],
+                fileData: filePayload,
+                summary: `Official ${category} (${title}) uploaded directly into ${targetClient.businessName}'s folder by ${currentUser.profile.name}.`
+            });
+
+            // Auto-expand this client's folder so the professional immediately sees the document saved inside that client's record
+            expandedClientFolderId = targetClient.id;
+
+            saveDB();
+            closeModal('uploadDocModal');
+            document.getElementById('docTitleInput').value = '';
+            if (fileInput) fileInput.value = '';
+            renderProDashboard();
+            switchProTab('clients');
+            showToast(
+                'Saved to Client Folder',
+                `Document saved inside ${targetClient.businessName}'s record and synced with their client login.`,
+                'success'
+            );
+        }
+
+        // ------------------------------------------------------------------
+        // 7. GST CLIENT DASHBOARD LOGIC (INCLUDING SELF DOCUMENT UPLOAD)
+        // ------------------------------------------------------------------
+        function switchClientTab(tabName) {
+            ['documents', 'search', 'requests'].forEach(t => {
+                document.getElementById(`clientTab-${t}`).classList.add('hidden');
+                const btn = document.getElementById(`clientTabBtn-${t}`);
+                btn.classList.remove('border-teal-500', 'text-teal-600');
+                btn.classList.add('border-transparent', 'text-slate-500');
+            });
+            document.getElementById(`clientTab-${tabName}`).classList.remove('hidden');
+            const activeBtn = document.getElementById(`clientTabBtn-${tabName}`);
+            activeBtn.classList.remove('border-transparent', 'text-slate-500');
+            activeBtn.classList.add('border-teal-500', 'text-teal-600');
+        }
+
+        function renderClientDashboard() {
+            const client = currentUser.profile;
+            document.getElementById('clientWelcomeName').textContent = `Welcome, ${client.name}`;
+            document.getElementById('clientWelcomeMeta').textContent = `Business: ${client.businessName} • City: ${client.city}${client.gstin ? ' • GSTIN: ' + client.gstin : ''}`;
+
+            // 1. Render Client's GST Documents Vault (Self + Professional Uploaded)
+            const myDocs = db.documents.filter(d => d.clientId === client.id);
+            document.getElementById('badgeClientDocs').textContent = myDocs.length;
+            const docsGrid = document.getElementById('clientDocumentsGrid');
+
+            if (myDocs.length === 0) {
+                docsGrid.innerHTML = `
+                    <div class="col-span-full bg-white p-8 rounded-2xl border border-slate-200 text-center">
+                        <i class="fa-solid fa-folder-open text-3xl text-slate-300 mb-2"></i>
+                        <p class="text-sm font-bold text-slate-700">Your GST Document Vault is Empty</p>
+                        <p class="text-xs text-slate-500 mt-1">Upload your own GST certificates and invoices, or connect with a GST Professional to receive filed returns here.</p>
+                        <div class="mt-4 flex justify-center gap-3">
+                            <button onclick="openClientUploadDocModal()" class="px-4 py-2 bg-navy-900 text-white text-xs font-bold rounded-xl">+ Upload Own Document</button>
+                            <button onclick="switchClientTab('search')" class="px-4 py-2 bg-teal-500 text-white text-xs font-bold rounded-xl">Find GST Professionals</button>
+                        </div>
+                    </div>
+                `;
+            } else {
+                docsGrid.innerHTML = myDocs.map(doc => {
+                    const isSelf = doc.uploadedByRole === 'client';
+                    const pro = doc.proId ? db.professionals.find(p => p.id === doc.proId) : null;
+                    const sourceText = isSelf ? 'Uploaded by You' : `Uploaded by ${pro ? pro.name : (doc.uploaderName || 'GST Professional')}`;
+                    const sourceBadge = isSelf
+                        ? 'bg-navy-900/10 text-navy-900'
+                        : 'bg-emerald-50 text-emerald-700';
+
+                    return `
+                        <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm hover:shadow-md transition-all flex flex-col justify-between">
+                            <div>
+                                <div class="flex items-center justify-between gap-2 mb-3">
+                                    <span class="px-2.5 py-1 bg-teal-50 text-teal-700 text-[11px] font-bold rounded-md">${doc.category}</span>
+                                    <span class="text-[11px] text-slate-400">${doc.date}</span>
+                                </div>
+                                <div class="flex items-start gap-3">
+                                    <div class="w-10 h-10 rounded-xl bg-rose-50 text-rose-600 flex items-center justify-center text-lg shrink-0">
+                                        <i class="fa-solid fa-file-pdf"></i>
+                                    </div>
+                                    <div>
+                                        <h4 class="font-bold text-sm text-navy-900 leading-snug">${doc.title}</h4>
+                                        <span class="inline-block mt-1.5 px-2 py-0.5 rounded text-[10px] font-bold ${sourceBadge}">
+                                            ${sourceText}
+                                        </span>
+                                    </div>
+                                </div>
+                            </div>
+                            <button onclick="openDocViewer('${doc.id}')" class="mt-5 w-full py-2.5 bg-navy-900 hover:bg-teal-500 text-white text-xs font-bold rounded-xl transition-colors flex items-center justify-center gap-2">
+                                <i class="fa-solid fa-eye"></i> View & Download
+                            </button>
+                        </div>
+                    `;
+                }).join('');
+            }
+
+            // 2. Render Search Best GST Professionals
+            populateCityDropdowns();
+            renderClientProSearch();
+
+            // 3. Render Client's Sent Requests
+            const myReqs = db.requests.filter(r => r.clientId === client.id);
+            document.getElementById('badgeClientReqs').textContent = myReqs.length;
+            const reqList = document.getElementById('clientSentRequestsList');
+
+            if (myReqs.length === 0) {
+                reqList.innerHTML = `<div class="col-span-full bg-white p-8 rounded-2xl border border-slate-200 text-center text-sm text-slate-500">You haven't sent any work requests yet. Search for a GST Professional to get started.</div>`;
+            } else {
+                reqList.innerHTML = myReqs.map(req => {
+                    const pro = db.professionals.find(p => p.id === req.proId) || { name: 'GST Professional', city: '' };
+                    const badgeStyle = req.status === 'accepted'
+                        ? 'bg-emerald-100 text-emerald-800'
+                        : (req.status === 'declined' ? 'bg-rose-100 text-rose-800' : 'bg-amber-100 text-amber-800');
+                    return `
+                        <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm">
+                            <div class="flex items-center justify-between mb-2">
+                                <span class="text-[11px] font-bold px-2.5 py-1 rounded-md ${badgeStyle}">${req.status.toUpperCase()}</span>
+                                <span class="text-xs text-slate-400">${req.date}</span>
+                            </div>
+                            <h4 class="font-extrabold text-navy-900 text-base">${req.serviceType}</h4>
+                            <p class="text-xs text-teal-600 font-bold mt-0.5">Sent to: ${pro.name} (${pro.city})</p>
+                            <p class="text-xs text-slate-600 mt-2 bg-slate-50 p-3 rounded-xl border border-slate-100">"${req.message}"</p>
+                        </div>
+                    `;
+                }).join('');
+            }
+        }
+
+        // Client Self Document Upload Handlers
+        function openClientUploadDocModal() {
+            const fileInput = document.getElementById('cliDocFileInput');
+            if (fileInput) fileInput.value = '';
+            openModal('clientUploadDocModal');
+        }
+
+        async function handleClientUploadDocument(e) {
+            e.preventDefault();
+            const client = currentUser.profile;
+            const title = document.getElementById('cliDocTitleInput').value.trim();
+            const category = document.getElementById('cliDocCategoryInput').value;
+            const notes = document.getElementById('cliDocNotesInput').value.trim();
+            const fileInput = document.getElementById('cliDocFileInput');
+            const selectedFile = fileInput && fileInput.files && fileInput.files[0] ? fileInput.files[0] : null;
+
+            let filePayload = null;
+            try {
+                filePayload = await readFileAsDataUrl(selectedFile);
+            } catch (err) {
+                showToast('File Read Error', 'Could not read the selected file.', 'error');
+                return;
+            }
+
+            db.documents.unshift({
+                id: 'doc_' + Date.now(),
+                clientId: client.id,
+                proId: null,
+                uploadedByRole: 'client',
+                uploaderName: `${client.name} (Self)`,
+                title,
+                category,
+                date: new Date().toISOString().split('T')[0],
+                fileData: filePayload,
+                summary: notes || `Self-uploaded ${category} (${title}) archived by ${client.businessName}.`
+            });
+
+            saveDB();
+            e.target.reset();
+            closeModal('clientUploadDocModal');
+            renderClientDashboard();
+            switchClientTab('documents');
+            showToast('Document Saved', 'Your GST document has been added to your personal vault.', 'success');
+        }
+
+        function renderClientProSearch() {
+            const q = document.getElementById('clientProSearchInput').value.toLowerCase();
+            const city = document.getElementById('clientProCityFilter').value;
+            const exp = document.getElementById('clientProExpertiseFilter').value;
+
+            const results = db.professionals.filter(pro => {
+                const matchText = pro.name.toLowerCase().includes(q) || pro.expertise.toLowerCase().includes(q) || pro.city.toLowerCase().includes(q);
+                const matchCity = !city || pro.city === city;
+                const matchExp = !exp || pro.expertise.toLowerCase().includes(exp.toLowerCase());
+                return matchText && matchCity && matchExp;
+            });
+
+            const container = document.getElementById('clientProSearchResults');
+            if (results.length === 0) {
+                container.innerHTML = `<div class="col-span-full text-center py-8 text-sm text-slate-500">No GST Professionals found matching your selected filters.</div>`;
+                return;
+            }
+
+            container.innerHTML = results.map(pro => `
+                <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm hover:shadow-md transition-all flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between gap-2 mb-3">
+                            <span class="px-2.5 py-1 bg-teal-50 text-teal-700 text-[11px] font-bold rounded-md">${pro.expertise}</span>
+                            <span class="text-xs font-semibold text-slate-500"><i class="fa-solid fa-location-dot text-teal-500 mr-1"></i>${pro.city}</span>
+                        </div>
+                        <h4 class="text-lg font-extrabold text-navy-900">${pro.name}</h4>
+                        <p class="text-xs text-slate-500 font-medium mt-0.5">Experience: ${pro.experience}</p>
+                        <p class="text-xs text-slate-600 mt-3 leading-relaxed">${pro.bio}</p>
+                    </div>
+                    <button onclick="openSendRequestModal('${pro.id}')" class="mt-5 w-full py-2.5 bg-teal-500 hover:bg-teal-600 text-white font-bold text-xs rounded-xl shadow-sm transition-colors flex items-center justify-center gap-2">
+                        <i class="fa-solid fa-paper-plane"></i> Send GST Work Request
+                    </button>
+                </div>
+            `).join('');
+        }
+
+        function openSendRequestModal(proId) {
+            const pro = db.professionals.find(p => p.id === proId);
+            if (!pro) return;
+            document.getElementById('reqTargetProId').value = pro.id;
+            document.getElementById('reqTargetProName').textContent = `${pro.name} (${pro.city})`;
+            openModal('sendRequestModal');
+        }
+
+        function handleSendWorkRequest(e) {
+            e.preventDefault();
+            const proId = document.getElementById('reqTargetProId').value;
+            const serviceType = document.getElementById('reqServiceType').value;
+            const message = document.getElementById('reqMessage').value.trim();
+
+            db.requests.unshift({
+                id: 'req_' + Date.now(),
+                clientId: currentUser.profile.id,
+                proId,
+                serviceType,
+                message,
+                status: 'pending',
+                date: new Date().toISOString().split('T')[0]
+            });
+            saveDB();
+            closeModal('sendRequestModal');
+            document.getElementById('reqMessage').value = '';
+            renderClientDashboard();
+            switchClientTab('requests');
+            showToast('Work Request Sent', 'Your GST work request has been sent to the professional.', 'success');
+        }
+
+        // ------------------------------------------------------------------
+        // 8. DOCUMENT VIEWER & SIMULATED DOWNLOAD
+        // ------------------------------------------------------------------
+        function openDocViewer(docId) {
+            const doc = db.documents.find(d => d.id === docId);
+            if (!doc) return;
+            activeViewingDoc = doc;
+
+            const client = db.clients.find(c => c.id === doc.clientId) || { businessName: 'Client Entity' };
+            const pro = doc.proId ? db.professionals.find(p => p.id === doc.proId) : null;
+            const uploaderDisplay = doc.uploadedByRole === 'client'
+                ? `${client.businessName} (Self-Uploaded)`
+                : (pro ? pro.name : (doc.uploaderName || 'GST Professional'));
+
+            document.getElementById('viewerDocTitle').textContent = doc.title;
+            document.getElementById('viewerDocMeta').textContent = `Uploaded Date: ${doc.date}`;
+            document.getElementById('viewerSourceBadge').textContent = doc.uploadedByRole === 'client' ? 'SELF UPLOADED' : 'PRO VERIFIED';
+            document.getElementById('viewerDocCat').textContent = doc.category;
+            document.getElementById('viewerClientName').textContent = client.businessName;
+            document.getElementById('viewerProName').textContent = uploaderDisplay;
+            document.getElementById('viewerDocSummary').textContent = doc.summary;
+
+            // Render actual uploaded image/PDF if available
+            const imgEl = document.getElementById('viewerPreviewImage');
+            const pdfEl = document.getElementById('viewerPreviewPdf');
+            const fallbackEl = document.getElementById('viewerFileMetaFallback');
+            const origNameEl = document.getElementById('viewerOriginalFileName');
+            const origTypeEl = document.getElementById('viewerOriginalFileType');
+            const dlLabelEl = document.getElementById('downloadBtnLabel');
+
+            imgEl.classList.add('hidden');
+            imgEl.removeAttribute('src');
+            pdfEl.classList.add('hidden');
+            pdfEl.removeAttribute('src');
+            fallbackEl.classList.add('hidden');
+
+            if (doc.fileData && doc.fileData.dataUrl) {
+                const isImage = doc.fileData.type.startsWith('image/');
+                const isPdf = doc.fileData.type === 'application/pdf' || doc.fileData.name.toLowerCase().endsWith('.pdf');
+
+                if (isImage) {
+                    imgEl.src = doc.fileData.dataUrl;
+                    imgEl.classList.remove('hidden');
+                } else if (isPdf) {
+                    pdfEl.src = doc.fileData.dataUrl;
+                    pdfEl.classList.remove('hidden');
+                } else {
+                    fallbackEl.classList.remove('hidden');
+                    origNameEl.textContent = doc.fileData.name;
+                    origTypeEl.textContent = `File Type: ${doc.fileData.type || 'Attached File'}`;
+                }
+                dlLabelEl.textContent = 'Download File';
+            } else {
+                fallbackEl.classList.remove('hidden');
+                origNameEl.textContent = `${doc.title} (System Record)`;
+                origTypeEl.textContent = 'No external file attached when created';
+                dlLabelEl.textContent = 'Download Summary';
+            }
+
+            openModal('docViewerModal');
+        }
+
+        function downloadSimulatedDoc() {
+            if (!activeViewingDoc) return;
+
+            if (activeViewingDoc.fileData && activeViewingDoc.fileData.dataUrl) {
+                const a = document.createElement('a');
+                a.href = activeViewingDoc.fileData.dataUrl;
+                a.download = activeViewingDoc.fileData.name || `${activeViewingDoc.title.replace(/\s+/g, '_')}`;
+                a.click();
+                showToast('Download Complete', `Downloaded ${a.download}.`, 'success');
+                return;
+            }
+
+            const content = `SAS GST CONNECT - DOCUMENT SUMMARY\n----------------------------------\nTitle: ${activeViewingDoc.title}\nCategory: ${activeViewingDoc.category}\nDate: ${activeViewingDoc.date}\nDetails: ${activeViewingDoc.summary}\n`;
+            const blob = new Blob([content], { type: 'text/plain' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `${activeViewingDoc.title.replace(/\s+/g, '_')}.txt`;
+            a.click();
+            URL.revokeObjectURL(url);
+            showToast('Download Complete', 'Document summary file has been downloaded.', 'success');
+        }
+
+        // Initialize Public Directory on Page Load
+        window.addEventListener('DOMContentLoaded', () => {
+            renderPublicDirectory();
+        });
+    </script>
+</body>
+</html>

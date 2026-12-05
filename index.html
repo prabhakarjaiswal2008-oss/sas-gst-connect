@@ -1,0 +1,900 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SAS GST Connect | GST Professionals & Clients Portal</title>
+    <!-- Tailwind CSS for responsive layout and sleek UI components -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Font Awesome for clean icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Custom CSS File -->
+    <link rel="stylesheet" href="style.css">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        navy: {
+                            800: '#175269',
+                            900: '#10243a',
+                            950: '#0a1826',
+                        },
+                        teal: {
+                            500: '#159a91',
+                            600: '#107c75',
+                            50: '#e9f5f3',
+                            200: '#7ee0d4',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="antialiased min-h-screen flex flex-col">
+
+    <!-- ==================== DEMO OTP / NOTIFICATION TOAST ==================== -->
+    <div id="toastContainer" class="fixed top-4 right-4 z-[9999] flex flex-col gap-3 max-w-sm w-full pointer-events-none px-4 sm:px-0"></div>
+
+    <!-- ==================== HEADER / NAVBAR ==================== -->
+    <header class="bg-white border-b border-slate-200 sticky top-0 z-50 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+            <!-- Brand Logo -->
+            <div onclick="goHome()" class="flex items-center gap-3 cursor-pointer group">
+                <div class="bg-navy-900 text-white w-10 h-10 rounded-xl flex items-center justify-center font-bold text-lg shadow-sm group-hover:bg-teal-500 transition-colors">
+                    SG
+                </div>
+                <div>
+                    <h1 class="text-base sm:text-lg font-extrabold text-navy-900 leading-tight tracking-tight">CAS GST CONNECT</h1>
+                    <p class="text-[10px] font-bold text-teal-500 tracking-widest uppercase">GST & Business Support Network</p>
+                </div>
+            </div>
+
+            <!-- Public Navigation Links (Visible when logged out) -->
+            <nav id="publicNavLinks" class="hidden md:flex items-center gap-7 text-sm font-semibold text-slate-600">
+                <a href="#home" class="hover:text-teal-500 transition-colors">Home</a>
+                <a href="#services" class="hover:text-teal-500 transition-colors">Services</a>
+                <a href="#directory" class="hover:text-teal-500 transition-colors">Professionals</a>
+                <a href="#how-it-works" class="hover:text-teal-500 transition-colors">How It Works</a>
+            </nav>
+
+            <!-- Action Buttons (Changes dynamically based on Login state) -->
+            <div id="headerActions" class="flex items-center gap-2 sm:gap-3">
+                <button onclick="openAuthModal('login', 'professional')" class="hidden sm:inline-flex items-center gap-2 px-3.5 py-2 text-xs sm:text-sm font-bold text-navy-900 bg-slate-100 hover:bg-slate-200 rounded-lg transition-colors">
+                    <i class="fa-solid fa-right-to-bracket text-teal-500"></i> Login
+                </button>
+                <button onclick="openAuthModal('register', 'professional')" class="inline-flex items-center gap-2 px-4 py-2 text-xs sm:text-sm font-bold text-white bg-teal-500 hover:bg-teal-600 rounded-lg shadow-sm transition-colors">
+                    <i class="fa-solid fa-user-plus"></i> Register
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- ==================== VIEW 1: PUBLIC LANDING PAGE ==================== -->
+    <main id="landingView" class="flex-grow">
+        <!-- HERO SECTION -->
+        <section id="home" class="bg-gradient-to-br from-navy-900 via-navy-900 to-navy-800 text-white py-14 sm:py-20 px-4 sm:px-6 lg:px-8">
+            <div class="max-w-7xl mx-auto grid lg:grid-cols-12 gap-10 items-center">
+                <!-- Left Hero Content -->
+                <div class="lg:col-span-7 space-y-6">
+                    <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 text-teal-200 text-xs font-bold tracking-wide border border-white/10">
+                        <span class="w-2 h-2 rounded-full bg-teal-200 animate-pulse"></span>
+                        Unified GST & Tax Support Meetup Platform
+                    </div>
+
+                    <h2 class="text-3xl sm:text-5xl font-extrabold leading-tight">
+                        Connect With The Right <span class="text-teal-200">GST Professionals</span>
+                    </h2>
+
+                    <p class="text-slate-300 text-base sm:text-lg max-w-2xl leading-relaxed">
+                        A dedicated platform bringing GST Professionals and Businesses together. Register your profile, log in securely via Email OTP, manage client compliance, and store all GST documents in one place.
+                    </p>
+
+                    <!-- Dual Register & Login Buttons on Front UI -->
+                    <div class="pt-2 flex flex-col sm:flex-row gap-4">
+                        <button onclick="openAuthModal('register', 'professional')" class="flex items-center justify-center gap-3 px-6 py-4 bg-teal-500 hover:bg-teal-600 text-white font-bold rounded-xl shadow-lg shadow-teal-500/20 transition-all transform hover:-translate-y-0.5">
+                            <i class="fa-solid fa-user-plus text-xl"></i>
+                            <div class="text-left">
+                                <div class="text-sm font-extrabold">Register New Account</div>
+                                <div class="text-[11px] font-normal text-teal-50">For GST Professionals & Clients</div>
+                            </div>
+                        </button>
+
+                        <button onclick="openAuthModal('login', 'professional')" class="flex items-center justify-center gap-3 px-6 py-4 bg-white hover:bg-slate-100 text-navy-900 font-bold rounded-xl shadow-lg transition-all transform hover:-translate-y-0.5">
+                            <i class="fa-solid fa-right-to-bracket text-xl text-teal-500"></i>
+                            <div class="text-left">
+                                <div class="text-sm font-extrabold">Member Login (OTP)</div>
+                                <div class="text-[11px] font-normal text-slate-500">Already registered? Sign in here</div>
+                            </div>
+                        </button>
+                    </div>
+
+                    <!-- Quick Info Banner -->
+                    <div class="text-xs text-slate-300 bg-white/5 border border-white/10 rounded-lg p-3 inline-block">
+                        <i class="fa-solid fa-shield-halved text-teal-200 mr-1.5"></i>
+                        <strong>Register First Policy:</strong> New users must complete registration before logging in via Email OTP. Demo accounts are also available inside the Login modal.
+                    </div>
+                </div>
+
+                <!-- Right Interactive Role Cards -->
+                <div class="lg:col-span-5">
+                    <div class="bg-white text-slate-800 rounded-2xl p-6 sm:p-7 shadow-2xl border border-slate-100">
+                        <div class="flex items-center justify-between mb-3">
+                            <h3 class="text-lg font-extrabold text-navy-900">Get Started</h3>
+                            <span class="text-xs font-semibold text-teal-600 bg-teal-50 px-2.5 py-1 rounded-md">OTP Verified</span>
+                        </div>
+                        <p class="text-xs text-slate-500 mb-5">Select your role to register a new account or log in to your dashboard:</p>
+
+                        <!-- Card 1: GST Professional -->
+                        <div class="p-4 rounded-xl border-2 border-slate-100 bg-slate-50/60 mb-4">
+                            <div class="flex items-center gap-3.5 mb-3">
+                                <div class="w-11 h-11 rounded-xl bg-navy-900 text-white flex items-center justify-center text-lg shrink-0">
+                                    <i class="fa-solid fa-user-tie"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-bold text-navy-900 text-base">GST Professional</h4>
+                                    <p class="text-xs text-slate-500">Manage clients, tasks, requests & filings</p>
+                                </div>
+                            </div>
+                            <div class="grid grid-cols-2 gap-2">
+                                <button onclick="openAuthModal('register', 'professional')" class="py-2 px-3 bg-navy-900 hover:bg-navy-800 text-white text-xs font-bold rounded-lg transition-colors">
+                                    Register
+                                </button>
+                                <button onclick="openAuthModal('login', 'professional')" class="py-2 px-3 bg-white hover:bg-slate-100 text-navy-900 border border-slate-300 text-xs font-bold rounded-lg transition-colors">
+                                    Pro Login
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Card 2: GST Client -->
+                        <div class="p-4 rounded-xl border-2 border-slate-100 bg-slate-50/60">
+                            <div class="flex items-center gap-3.5 mb-3">
+                                <div class="w-11 h-11 rounded-xl bg-teal-500 text-white flex items-center justify-center text-lg shrink-0">
+                                    <i class="fa-solid fa-building"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-bold text-navy-900 text-base">GST Client / Business</h4>
+                                    <p class="text-xs text-slate-500">Upload GST docs, find experts & send requests</p>
+                                </div>
+                            </div>
+                            <div class="grid grid-cols-2 gap-2">
+                                <button onclick="openAuthModal('register', 'client')" class="py-2 px-3 bg-teal-500 hover:bg-teal-600 text-white text-xs font-bold rounded-lg transition-colors">
+                                    Register
+                                </button>
+                                <button onclick="openAuthModal('login', 'client')" class="py-2 px-3 bg-white hover:bg-slate-100 text-navy-900 border border-slate-300 text-xs font-bold rounded-lg transition-colors">
+                                    Client Login
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SERVICES OVERVIEW SECTION -->
+        <section id="services" class="py-16 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+            <div class="text-center max-w-2xl mx-auto mb-12">
+                <span class="text-xs font-extrabold tracking-widest text-teal-500 uppercase">One Platform, Two Communities</span>
+                <h2 class="text-2xl sm:text-3xl font-extrabold text-navy-900 mt-2">Complete GST & Compliance Ecosystem</h2>
+                <p class="text-sm text-slate-500 mt-2">Seamless collaboration, client tracking, and secure document management for professionals and businesses.</p>
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-8">
+                <!-- Professional Features -->
+                <div class="bg-white p-7 rounded-2xl border border-slate-200/80 shadow-sm hover:shadow-md transition-shadow">
+                    <div class="w-12 h-12 rounded-xl bg-navy-900/10 text-navy-900 flex items-center justify-center text-2xl mb-5">
+                        <i class="fa-solid fa-user-check"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-navy-900 mb-2">For GST Professionals</h3>
+                    <p class="text-sm text-slate-500 mb-5">Register your expertise, onboard clients directly, and stay ahead of every compliance deadline.</p>
+                    <ul class="space-y-3 text-sm text-slate-600 mb-6">
+                        <li class="flex items-center gap-2.5"><i class="fa-solid fa-circle-check text-teal-500"></i> Receive and accept new work requests from registered clients</li>
+                        <li class="flex items-center gap-2.5"><i class="fa-solid fa-circle-check text-teal-500"></i> Manually add and manage your existing offline clients</li>
+                        <li class="flex items-center gap-2.5"><i class="fa-solid fa-circle-check text-teal-500"></i> Track pending GST returns (GSTR-1, GSTR-3B) and due dates</li>
+                        <li class="flex items-center gap-2.5"><i class="fa-solid fa-circle-check text-teal-500"></i> Upload GST certificates and return acknowledgements for clients</li>
+                    </ul>
+                    <div class="flex gap-3">
+                        <button onclick="openAuthModal('register', 'professional')" class="flex-1 py-3 bg-navy-900 hover:bg-navy-800 text-white font-bold rounded-xl text-sm transition-colors">
+                            Register as Professional
+                        </button>
+                        <button onclick="openAuthModal('login', 'professional')" class="px-5 py-3 bg-slate-100 hover:bg-slate-200 text-navy-900 font-bold rounded-xl text-sm transition-colors">
+                            Login
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Client Features -->
+                <div class="bg-white p-7 rounded-2xl border border-slate-200/80 shadow-sm hover:shadow-md transition-shadow">
+                    <div class="w-12 h-12 rounded-xl bg-teal-500/10 text-teal-600 flex items-center justify-center text-2xl mb-5">
+                        <i class="fa-solid fa-folder-open"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-navy-900 mb-2">For GST Clients</h3>
+                    <p class="text-sm text-slate-500 mb-5">Maintain your own GST document vault and connect with verified GST experts across India.</p>
+                    <ul class="space-y-3 text-sm text-slate-600 mb-6">
+                        <li class="flex items-center gap-2.5"><i class="fa-solid fa-circle-check text-teal-500"></i> Upload and organize your own GST documents 24/7</li>
+                        <li class="flex items-center gap-2.5"><i class="fa-solid fa-circle-check text-teal-500"></i> Search top GST professionals by city and area of expertise</li>
+                        <li class="flex items-center gap-2.5"><i class="fa-solid fa-circle-check text-teal-500"></i> Send work requests for GST registration, filing, or notices</li>
+                        <li class="flex items-center gap-2.5"><i class="fa-solid fa-circle-check text-teal-500"></i> View and download filings uploaded by your GST professional</li>
+                    </ul>
+                    <div class="flex gap-3">
+                        <button onclick="openAuthModal('register', 'client')" class="flex-1 py-3 bg-teal-500 hover:bg-teal-600 text-white font-bold rounded-xl text-sm transition-colors">
+                            Register as Client
+                        </button>
+                        <button onclick="openAuthModal('login', 'client')" class="px-5 py-3 bg-slate-100 hover:bg-slate-200 text-navy-900 font-bold rounded-xl text-sm transition-colors">
+                            Login
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- HOW IT WORKS SECTION -->
+        <section id="how-it-works" class="py-12 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto border-t border-slate-200/70">
+            <div class="text-center max-w-2xl mx-auto mb-10">
+                <span class="text-xs font-extrabold tracking-widest text-teal-500 uppercase">Simple 3-Step Workflow</span>
+                <h2 class="text-2xl sm:text-3xl font-extrabold text-navy-900 mt-2">How SAS GST Connect Works</h2>
+            </div>
+            <div class="grid sm:grid-cols-3 gap-6">
+                <div class="bg-white p-6 rounded-2xl border border-slate-200 text-center">
+                    <div class="w-10 h-10 rounded-full bg-teal-50 text-teal-600 font-extrabold flex items-center justify-center mx-auto mb-3">1</div>
+                    <h3 class="font-bold text-navy-900 text-base">Register Your Account</h3>
+                    <p class="text-xs text-slate-500 mt-1.5 leading-relaxed">Sign up as a GST Professional (with expertise) or as a GST Client (with business details).</p>
+                </div>
+                <div class="bg-white p-6 rounded-2xl border border-slate-200 text-center">
+                    <div class="w-10 h-10 rounded-full bg-teal-50 text-teal-600 font-extrabold flex items-center justify-center mx-auto mb-3">2</div>
+                    <h3 class="font-bold text-navy-900 text-base">Verify & Log In via OTP</h3>
+                    <p class="text-xs text-slate-500 mt-1.5 leading-relaxed">Log in securely using your registered email address and a 6-digit one-time verification code.</p>
+                </div>
+                <div class="bg-white p-6 rounded-2xl border border-slate-200 text-center">
+                    <div class="w-10 h-10 rounded-full bg-teal-50 text-teal-600 font-extrabold flex items-center justify-center mx-auto mb-3">3</div>
+                    <h3 class="font-bold text-navy-900 text-base">Collaborate & Manage Docs</h3>
+                    <p class="text-xs text-slate-500 mt-1.5 leading-relaxed">Connect on GST filings, add clients, track deadlines, and share compliance documents seamlessly.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- PUBLIC DIRECTORY PREVIEW -->
+        <section id="directory" class="py-16 px-4 sm:px-6 lg:px-8 bg-slate-200/50 border-t border-slate-200">
+            <div class="max-w-7xl mx-auto">
+                <div class="text-center max-w-2xl mx-auto mb-10">
+                    <span class="text-xs font-extrabold tracking-widest text-teal-500 uppercase">Verified Network</span>
+                    <h2 class="text-2xl sm:text-3xl font-extrabold text-navy-900 mt-2">Registered GST Professionals</h2>
+                    <p class="text-sm text-slate-500 mt-2">Browse our registered experts. Register or log in as a Client to send a work request.</p>
+                </div>
+
+                <!-- Search & Filter Bar -->
+                <div class="max-w-3xl mx-auto mb-8 flex flex-col sm:flex-row gap-3">
+                    <div class="relative flex-grow">
+                        <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-3.5 text-slate-400 text-sm"></i>
+                        <input type="text" id="publicSearchInput" oninput="renderPublicDirectory()" placeholder="Search by name, city, or GST expertise..." class="w-full pl-10 pr-4 py-2.5 bg-white border border-slate-300 rounded-xl text-sm focus:outline-none focus:border-teal-500">
+                    </div>
+                    <select id="publicCityFilter" onchange="renderPublicDirectory()" class="px-4 py-2.5 bg-white border border-slate-300 rounded-xl text-sm font-medium text-slate-700 focus:outline-none focus:border-teal-500">
+                        <option value="">All Cities</option>
+                    </select>
+                </div>
+
+                <!-- Directory Grid -->
+                <div id="publicDirectoryGrid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                    <!-- Populated via JS -->
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- ==================== VIEW 2: GST PROFESSIONAL DASHBOARD ==================== -->
+    <section id="proDashboardView" class="hidden flex-grow max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 fade-in">
+        <!-- Welcome Banner -->
+        <div class="bg-navy-900 text-white rounded-2xl p-6 sm:p-8 mb-8 flex flex-col md:flex-row md:items-center justify-between gap-4 shadow-md">
+            <div>
+                <div class="inline-flex items-center gap-2 text-xs font-bold text-teal-200 uppercase tracking-wider mb-1">
+                    <i class="fa-solid fa-user-tie"></i> GST Professional Dashboard
+                </div>
+                <h2 class="text-2xl sm:text-3xl font-extrabold" id="proWelcomeName">Welcome, CA Rahul Sharma</h2>
+                <p class="text-sm text-slate-300 mt-1" id="proWelcomeMeta">Expertise: GST Return Filing • City: Lucknow</p>
+            </div>
+            <div class="flex flex-wrap gap-3">
+                <button onclick="openAddClientModal()" class="px-4 py-2.5 bg-white hover:bg-slate-100 text-navy-900 text-xs sm:text-sm font-bold rounded-xl shadow-sm transition-colors flex items-center gap-2">
+                    <i class="fa-solid fa-user-plus text-teal-500"></i> + Add Client
+                </button>
+            </div>
+        </div>
+
+        <!-- Overview Stats Cards -->
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-5 mb-8">
+            <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm flex items-center gap-4">
+                <div class="w-12 h-12 rounded-xl bg-amber-100 text-amber-600 flex items-center justify-center text-xl">
+                    <i class="fa-solid fa-bell"></i>
+                </div>
+                <div>
+                    <p class="text-xs font-bold text-slate-400 uppercase">New Client Requests</p>
+                    <h3 class="text-2xl font-extrabold text-navy-900" id="statNewRequests">0</h3>
+                </div>
+            </div>
+
+            <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm flex items-center gap-4">
+                <div class="w-12 h-12 rounded-xl bg-teal-50 text-teal-600 flex items-center justify-center text-xl">
+                    <i class="fa-solid fa-users"></i>
+                </div>
+                <div>
+                    <p class="text-xs font-bold text-slate-400 uppercase">Total Active Clients</p>
+                    <h3 class="text-2xl font-extrabold text-navy-900" id="statActiveClients">0</h3>
+                </div>
+            </div>
+
+            <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm flex items-center gap-4">
+                <div class="w-12 h-12 rounded-xl bg-rose-100 text-rose-600 flex items-center justify-center text-xl">
+                    <i class="fa-solid fa-clock"></i>
+                </div>
+                <div>
+                    <p class="text-xs font-bold text-slate-400 uppercase">Pending GST Tasks</p>
+                    <h3 class="text-2xl font-extrabold text-navy-900" id="statPendingTasks">0</h3>
+                </div>
+            </div>
+        </div>
+
+        <!-- Dashboard Navigation Tabs -->
+        <div class="flex border-b border-slate-200 mb-6 gap-6 overflow-x-auto">
+            <button onclick="switchProTab('requests')" id="proTabBtn-requests" class="pb-3 text-sm font-bold border-b-2 border-teal-500 text-teal-600 whitespace-nowrap">
+                <i class="fa-solid fa-inbox mr-1.5"></i> Incoming Requests <span id="badgeNewReq" class="ml-1 bg-amber-100 text-amber-700 text-xs px-2 py-0.5 rounded-full">0</span>
+            </button>
+            <button onclick="switchProTab('clients')" id="proTabBtn-clients" class="pb-3 text-sm font-bold border-b-2 border-transparent text-slate-500 hover:text-navy-900 whitespace-nowrap">
+                <i class="fa-solid fa-folder-tree mr-1.5"></i> My Clients, Folders & Pending Work
+            </button>
+        </div>
+
+        <!-- TAB 1: NEW CLIENT REQUESTS -->
+        <div id="proTab-requests" class="space-y-4">
+            <div class="flex items-center justify-between">
+                <h3 class="text-lg font-bold text-navy-900">Incoming Client Requests</h3>
+                <span class="text-xs text-slate-500">Accepting a request automatically adds the client to your active client list</span>
+            </div>
+            <div id="proRequestsList" class="grid md:grid-cols-2 gap-4">
+                <!-- Populated dynamically -->
+            </div>
+        </div>
+
+        <!-- TAB 2: MY CLIENTS & PENDING WORK -->
+        <div id="proTab-clients" class="hidden space-y-6">
+            <div class="grid lg:grid-cols-12 gap-6">
+                <!-- Active Clients List with Per-Client Document Folders -->
+                <div class="lg:col-span-6 bg-white p-5 rounded-2xl border border-slate-200 shadow-sm h-fit">
+                    <div class="flex items-center justify-between mb-1">
+                        <h3 class="text-base font-bold text-navy-900">My Active Clients & GST Folders</h3>
+                        <button onclick="openAddClientModal()" class="text-xs font-bold px-3 py-1.5 bg-teal-50 text-teal-700 hover:bg-teal-100 rounded-lg transition-colors">
+                            + Add Client
+                        </button>
+                    </div>
+                    <p class="text-[11px] text-slate-500 mb-4">Each client has a dedicated GST folder. Documents uploaded here sync directly to that client's account.</p>
+                    <div id="proActiveClientsList" class="space-y-3.5">
+                        <!-- Populated dynamically -->
+                    </div>
+                </div>
+
+                <!-- Pending Work / Tasks Tracker -->
+                <div class="lg:col-span-6 bg-white p-5 rounded-2xl border border-slate-200 shadow-sm h-fit">
+                    <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+                        <h3 class="text-base font-bold text-navy-900">Client Pending Work & Compliance Tasks</h3>
+                        <button onclick="openAddTaskModal()" class="text-xs font-bold px-3 py-1.5 bg-navy-900 text-white rounded-lg hover:bg-navy-800 transition-colors">
+                            + Add Work Task
+                        </button>
+                    </div>
+                    <div id="proTasksList" class="space-y-3">
+                        <!-- Populated dynamically -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== VIEW 3: GST CLIENT DASHBOARD ==================== -->
+    <section id="clientDashboardView" class="hidden flex-grow max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 fade-in">
+        <!-- Client Welcome Banner -->
+        <div class="bg-gradient-to-r from-navy-900 to-navy-800 text-white rounded-2xl p-6 sm:p-8 mb-8 flex flex-col md:flex-row md:items-center justify-between gap-4 shadow-md">
+            <div>
+                <div class="inline-flex items-center gap-2 text-xs font-bold text-teal-200 uppercase tracking-wider mb-1">
+                    <i class="fa-solid fa-building"></i> GST Client Dashboard
+                </div>
+                <h2 class="text-2xl sm:text-3xl font-extrabold" id="clientWelcomeName">Welcome, Amit Verma</h2>
+                <p class="text-sm text-slate-300 mt-1" id="clientWelcomeMeta">Business: Verma Traders & Co. • City: Lucknow</p>
+            </div>
+            <div class="flex flex-wrap gap-3">
+                <button onclick="openClientUploadDocModal()" class="px-4 py-2.5 bg-white hover:bg-slate-100 text-navy-900 text-xs sm:text-sm font-bold rounded-xl shadow-sm transition-colors flex items-center gap-2">
+                    <i class="fa-solid fa-cloud-arrow-up text-teal-500"></i> + Upload GST Document
+                </button>
+                <button onclick="switchClientTab('search')" class="px-4 py-2.5 bg-teal-500 hover:bg-teal-600 text-white text-xs sm:text-sm font-bold rounded-xl shadow-sm transition-colors flex items-center gap-2">
+                    <i class="fa-solid fa-magnifying-glass"></i> Find GST Professional
+                </button>
+            </div>
+        </div>
+
+        <!-- Client Dashboard Tabs -->
+        <div class="flex border-b border-slate-200 mb-6 gap-6 overflow-x-auto">
+            <button onclick="switchClientTab('documents')" id="clientTabBtn-documents" class="pb-3 text-sm font-bold border-b-2 border-teal-500 text-teal-600 whitespace-nowrap">
+                <i class="fa-solid fa-file-shield mr-1.5"></i> My GST Documents Vault <span id="badgeClientDocs" class="ml-1 bg-teal-50 text-teal-700 text-xs px-2 py-0.5 rounded-full">0</span>
+            </button>
+            <button onclick="switchClientTab('search')" id="clientTabBtn-search" class="pb-3 text-sm font-bold border-b-2 border-transparent text-slate-500 hover:text-navy-900 whitespace-nowrap">
+                <i class="fa-solid fa-user-tie mr-1.5"></i> Find GST Professionals
+            </button>
+            <button onclick="switchClientTab('requests')" id="clientTabBtn-requests" class="pb-3 text-sm font-bold border-b-2 border-transparent text-slate-500 hover:text-navy-900 whitespace-nowrap">
+                <i class="fa-solid fa-paper-plane mr-1.5"></i> My Sent Requests <span id="badgeClientReqs" class="ml-1 bg-slate-200 text-slate-700 text-xs px-2 py-0.5 rounded-full">0</span>
+            </button>
+        </div>
+
+        <!-- CLIENT TAB 1: MY GST DOCUMENTS -->
+        <div id="clientTab-documents" class="space-y-4">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <div>
+                    <h3 class="text-lg font-bold text-navy-900">My GST Documents Vault</h3>
+                    <p class="text-xs text-slate-500">Access documents uploaded by you as well as filings shared by your GST Professional.</p>
+                </div>
+                <button onclick="openClientUploadDocModal()" class="self-start sm:self-auto px-4 py-2 bg-teal-500 hover:bg-teal-600 text-white text-xs font-bold rounded-xl shadow-sm transition-colors">
+                    + Upload Own Document
+                </button>
+            </div>
+            <div id="clientDocumentsGrid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5 pt-2">
+                <!-- Populated dynamically -->
+            </div>
+        </div>
+
+        <!-- CLIENT TAB 2: SEARCH BEST GST PROFESSIONALS -->
+        <div id="clientTab-search" class="hidden space-y-6">
+            <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm">
+                <h3 class="text-base font-bold text-navy-900 mb-3">Search Top GST Professionals</h3>
+                <div class="grid sm:grid-cols-3 gap-3">
+                    <div class="relative">
+                        <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-3.5 text-slate-400 text-sm"></i>
+                        <input type="text" id="clientProSearchInput" oninput="renderClientProSearch()" placeholder="Search by name or expertise..." class="w-full pl-10 pr-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:outline-none focus:border-teal-500">
+                    </div>
+                    <select id="clientProCityFilter" onchange="renderClientProSearch()" class="px-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm text-slate-700 focus:outline-none focus:border-teal-500">
+                        <option value="">All Cities</option>
+                    </select>
+                    <select id="clientProExpertiseFilter" onchange="renderClientProSearch()" class="px-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm text-slate-700 focus:outline-none focus:border-teal-500">
+                        <option value="">All Expertise</option>
+                        <option value="GST Registration">GST Registration</option>
+                        <option value="GST Return Filing">GST Return Filing</option>
+                        <option value="GST Audit & Notice">GST Audit & Notice</option>
+                        <option value="Income Tax & Accounting">Income Tax & Accounting</option>
+                    </select>
+                </div>
+            </div>
+
+            <div id="clientProSearchResults" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
+                <!-- Populated dynamically -->
+            </div>
+        </div>
+
+        <!-- CLIENT TAB 3: MY SENT REQUESTS -->
+        <div id="clientTab-requests" class="hidden space-y-4">
+            <h3 class="text-lg font-bold text-navy-900">Sent GST Work Requests</h3>
+            <div id="clientSentRequestsList" class="grid md:grid-cols-2 gap-4">
+                <!-- Populated dynamically -->
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== MODAL 1: REGISTER FIRST & EMAIL OTP LOGIN ==================== -->
+    <div id="authModal" class="hidden fixed inset-0 z-50 bg-navy-950/70 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-white rounded-2xl max-w-md w-full p-6 sm:p-7 shadow-2xl relative fade-in max-h-[92vh] overflow-y-auto">
+            <button onclick="closeModal('authModal')" class="absolute top-4 right-4 w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-600 flex items-center justify-center">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+
+            <!-- Top Mode Switcher: Register vs Login -->
+            <div class="flex border-b border-slate-200 mb-5 pr-8">
+                <button type="button" id="authModeRegisterBtn" onclick="setAuthMode('register')" class="flex-1 pb-2.5 text-sm font-extrabold border-b-2 border-teal-500 text-teal-600 transition-colors">
+                    1. New Registration
+                </button>
+                <button type="button" id="authModeLoginBtn" onclick="setAuthMode('login')" class="flex-1 pb-2.5 text-sm font-extrabold border-b-2 border-transparent text-slate-400 hover:text-navy-900 transition-colors">
+                    2. Member Login (OTP)
+                </button>
+            </div>
+
+            <!-- Role Switcher Pills -->
+            <div class="flex p-1 bg-slate-100 rounded-xl mb-5">
+                <button type="button" id="authRoleProBtn" onclick="setAuthRole('professional')" class="flex-1 py-2 text-xs font-bold rounded-lg transition-all">
+                    <i class="fa-solid fa-user-tie mr-1"></i> GST Professional
+                </button>
+                <button type="button" id="authRoleClientBtn" onclick="setAuthRole('client')" class="flex-1 py-2 text-xs font-bold rounded-lg transition-all">
+                    <i class="fa-solid fa-building mr-1"></i> GST Client
+                </button>
+            </div>
+
+            <!-- PANEL A: REGISTRATION FORM (STRICTLY REQUIRED FIRST) -->
+            <div id="authPanelRegister">
+                <h3 class="text-lg font-extrabold text-navy-900" id="regPanelTitle">GST Professional Registration</h3>
+                <p class="text-xs text-slate-500 mt-0.5 mb-4">Create your account first. Once registered, you can log in anytime using Email OTP.</p>
+
+                <form onsubmit="handleCompleteRegistration(event)" class="space-y-3">
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 mb-1">Full Name *</label>
+                        <input type="text" id="regName" required placeholder="e.g., CA Priya Singh" class="w-full px-3.5 py-2 border border-slate-300 rounded-xl text-sm focus:outline-none focus:border-teal-500">
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 mb-1">Email Address *</label>
+                        <input type="email" id="regEmail" required placeholder="name@example.com" class="w-full px-3.5 py-2 border border-slate-300 rounded-xl text-sm focus:outline-none focus:border-teal-500">
+                    </div>
+
+                    <div class="grid grid-cols-2 gap-3">
+                        <div>
+                            <label class="block text-xs font-bold text-slate-700 mb-1">Mobile Number *</label>
+                            <input type="tel" id="regPhone" required placeholder="9876543210" class="w-full px-3.5 py-2 border border-slate-300 rounded-xl text-sm focus:outline-none focus:border-teal-500">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-slate-700 mb-1">City *</label>
+                            <input type="text" id="regCity" required placeholder="e.g., Lucknow" class="w-full px-3.5 py-2 border border-slate-300 rounded-xl text-sm focus:outline-none focus:border-teal-500">
+                        </div>
+                    </div>
+
+                    <!-- Dynamic Role Specific Fields -->
+                    <div id="regDynamicFields" class="space-y-3"></div>
+
+                    <button type="submit" class="w-full py-3 bg-teal-500 hover:bg-teal-600 text-white font-bold rounded-xl text-sm shadow-md transition-colors mt-2">
+                        Complete Registration →
+                    </button>
+                </form>
+
+                <p class="text-center text-xs text-slate-500 mt-4">
+                    Already registered? <button type="button" onclick="setAuthMode('login')" class="text-teal-600 font-bold hover:underline">Proceed to OTP Login</button>
+                </p>
+            </div>
+
+            <!-- PANEL B: LOGIN STEP 1 (ENTER REGISTERED EMAIL) -->
+            <div id="authPanelLoginEmail" class="hidden">
+                <h3 class="text-lg font-extrabold text-navy-900" id="loginPanelTitle">GST Professional Login</h3>
+                <p class="text-xs text-slate-500 mt-0.5 mb-4">Enter your registered email address to receive a 6-digit login OTP.</p>
+
+                <!-- Unregistered Warning Banner (Hidden by default) -->
+                <div id="notRegisteredAlert" class="hidden bg-rose-50 border border-rose-200 rounded-xl p-3.5 mb-4 text-xs text-rose-800">
+                    <div class="font-bold flex items-center gap-1.5 mb-1">
+                        <i class="fa-solid fa-circle-exclamation text-rose-600"></i> Account Not Found
+                    </div>
+                    <p class="mb-2">This email is not registered under the selected role. Please register first before logging in.</p>
+                    <button type="button" onclick="switchToRegisterWithEmail()" class="px-3 py-1.5 bg-rose-600 hover:bg-rose-700 text-white font-bold rounded-lg text-[11px]">
+                        Register This Email Now →
+                    </button>
+                </div>
+
+                <form onsubmit="handleSendOTP(event)" class="space-y-4">
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 mb-1.5">Registered Email Address *</label>
+                        <div class="relative">
+                            <i class="fa-solid fa-envelope absolute left-3.5 top-3 text-slate-400 text-sm"></i>
+                            <input type="email" id="loginEmailInput" required placeholder="Enter registered email..." class="w-full pl-10 pr-4 py-2.5 border border-slate-300 rounded-xl text-sm focus:outline-none focus:border-teal-500">
+                        </div>
+                    </div>
+
+                    <button type="submit" class="w-full py-3 bg-navy-900 hover:bg-navy-800 text-white font-bold rounded-xl text-sm shadow-md transition-colors">
+                        Send Verification OTP →
+                    </button>
+                </form>
+
+                <!-- Sample Registered Accounts for Instant Demo Testing -->
+                <div class="mt-6 pt-4 border-t border-slate-100">
+                    <p class="text-[11px] font-bold text-slate-400 uppercase mb-2">Sample Registered Accounts (Click to Fill):</p>
+                    <div id="quickDemoButtons" class="flex flex-wrap gap-2"></div>
+                </div>
+            </div>
+
+            <!-- PANEL C: LOGIN STEP 2 (VERIFY 6-DIGIT OTP) -->
+            <div id="authPanelLoginOTP" class="hidden">
+                <button type="button" onclick="backToLoginEmail()" class="text-xs font-bold text-teal-600 hover:underline mb-3 inline-flex items-center gap-1">
+                    <i class="fa-solid fa-arrow-left"></i> Change Email
+                </button>
+                <h3 class="text-lg font-extrabold text-navy-900">Verify Email OTP</h3>
+                <p class="text-xs text-slate-500 mt-1 mb-4">A 6-digit verification code has been sent to <strong id="displayTargetEmail" class="text-navy-900"></strong>.</p>
+
+                <!-- On-Screen Demo OTP Helper -->
+                <div class="bg-teal-50 border border-teal-200 rounded-xl p-3 mb-4 flex items-center justify-between">
+                    <div class="text-xs text-teal-800">
+                        <span class="font-bold">Simulated Email OTP:</span> <span id="onScreenOtpCode" class="font-mono font-extrabold text-base tracking-widest text-navy-900 ml-1">123456</span>
+                    </div>
+                    <button type="button" onclick="autoFillOTP()" class="text-xs font-bold px-2.5 py-1 bg-teal-500 text-white rounded-lg hover:bg-teal-600">
+                        Auto-Fill
+                    </button>
+                </div>
+
+                <form onsubmit="handleVerifyOTP(event)" class="space-y-4">
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 mb-1.5">Enter 6-Digit OTP *</label>
+                        <input type="text" id="authOtpInput" maxlength="6" required placeholder="● ● ● ● ● ●" class="w-full px-4 py-3 border border-slate-300 rounded-xl text-center font-mono text-lg font-bold tracking-[0.5em] focus:outline-none focus:border-teal-500">
+                    </div>
+                    <button type="submit" class="w-full py-3 bg-teal-500 hover:bg-teal-600 text-white font-bold rounded-xl text-sm shadow-md transition-colors">
+                        Verify & Log In →
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== MODAL 2: ADD CLIENT DIRECTLY (GST PROFESSIONAL) ==================== -->
+    <div id="addClientModal" class="hidden fixed inset-0 z-50 bg-navy-950/70 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl relative fade-in max-h-[92vh] overflow-y-auto">
+            <button onclick="closeModal('addClientModal')" class="absolute top-4 right-4 w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-600 flex items-center justify-center">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+
+            <h3 class="text-lg font-extrabold text-navy-900">Add Client Directly</h3>
+            <p class="text-xs text-slate-500 mt-1 mb-4">Add a client to your active list and create their dedicated GST document folder.</p>
+
+            <form onsubmit="handleAddClientDirectly(event)" class="space-y-3">
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-1">Client Contact Name *</label>
+                    <input type="text" id="newCliName" required placeholder="e.g., Ramesh Agarwal" class="w-full px-3.5 py-2 border border-slate-300 rounded-xl text-sm focus:outline-none focus:border-teal-500">
+                </div>
+
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-1">Business / Firm Name *</label>
+                    <input type="text" id="newCliBusiness" required placeholder="e.g., Agarwal Industries" class="w-full px-3.5 py-2 border border-slate-300 rounded-xl text-sm focus:outline-none focus:border-teal-500">
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 mb-1">Client Email *</label>
+                        <input type="email" id="newCliEmail" required placeholder="client@business.com" class="w-full px-3.5 py-2 border border-slate-300 rounded-xl text-sm focus:outline-none focus:border-teal-500">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 mb-1">Mobile Number *</label>
+                        <input type="tel" id="newCliPhone" required placeholder="9876543210" class="w-full px-3.5 py-2 border border-slate-300 rounded-xl text-sm focus:outline-none focus:border-teal-500">
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 mb-1">City *</label>
+                        <input type="text" id="newCliCity" required placeholder="e.g., Lucknow" class="w-full px-3.5 py-2 border border-slate-300 rounded-xl text-sm focus:outline-none focus:border-teal-500">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 mb-1">GSTIN (Optional)</label>
+                        <input type="text" id="newCliGstin" placeholder="09ABCDE1234F1Z5" class="w-full px-3.5 py-2 border border-slate-300 rounded-xl text-sm uppercase focus:outline-none focus:border-teal-500">
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-1">Initial Pending GST Work (Optional)</label>
+                    <input type="text" id="newCliTask" placeholder="e.g., GSTR-3B Monthly Filing" class="w-full px-3.5 py-2 border border-slate-300 rounded-xl text-sm focus:outline-none focus:border-teal-500">
+                </div>
+
+                <button type="submit" class="w-full py-3 bg-teal-500 hover:bg-teal-600 text-white font-bold rounded-xl text-sm shadow-md transition-colors mt-2">
+                    Save Client to My List
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- ==================== MODAL 3: CLIENT SELF DOCUMENT UPLOAD ==================== -->
+    <div id="clientUploadDocModal" class="hidden fixed inset-0 z-50 bg-navy-950/70 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl relative fade-in">
+            <button onclick="closeModal('clientUploadDocModal')" class="absolute top-4 right-4 w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-600 flex items-center justify-center">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+
+            <h3 class="text-lg font-extrabold text-navy-900">Upload Own GST Document</h3>
+            <p class="text-xs text-slate-500 mt-1 mb-4">Add your GST certificate, invoices, or tax receipts to your personal vault.</p>
+
+            <form onsubmit="handleClientUploadDocument(event)" class="space-y-4">
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-1">Document Title *</label>
+                    <input type="text" id="cliDocTitleInput" required placeholder="e.g., GST Certificate Copy" class="w-full px-3.5 py-2.5 border border-slate-300 rounded-xl text-sm focus:outline-none focus:border-teal-500">
+                </div>
+
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-1">Document Category *</label>
+                    <select id="cliDocCategoryInput" required class="w-full px-3.5 py-2.5 border border-slate-300 rounded-xl text-sm focus:outline-none focus:border-teal-500">
+                        <option value="GST Registration Certificate">GST Registration Certificate</option>
+                        <option value="Tax Invoice / Purchase Register">Tax Invoice / Purchase Register</option>
+                        <option value="GST Challan / Payment Proof">GST Challan / Payment Proof</option>
+                        <option value="Department Notice / Letter">Department Notice / Letter</option>
+                    </select>
+                </div>
+
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-1">Select File (PDF / Image)</label>
+                    <input type="file" id="cliDocFileInput" accept=".pdf,.png,.jpg,.jpeg" class="w-full text-xs text-slate-500 file:mr-3 file:py-2 file:px-4 file:rounded-lg file:border-0 file:text-xs file:font-bold file:bg-teal-50 file:text-teal-700 hover:file:bg-teal-100">
+                </div>
+
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-1">Notes (Optional)</label>
+                    <textarea id="cliDocNotesInput" rows="2" placeholder="Add reference notes for this document..." class="w-full px-3.5 py-2 border border-slate-300 rounded-xl text-sm focus:outline-none focus:border-teal-500"></textarea>
+                </div>
+
+                <button type="submit" class="w-full py-3 bg-teal-500 hover:bg-teal-600 text-white font-bold rounded-xl text-sm shadow-md transition-colors">
+                    Save Document to Vault
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- ==================== MODAL 4: SEND GST WORK REQUEST (CLIENT -> PRO) ==================== -->
+    <div id="sendRequestModal" class="hidden fixed inset-0 z-50 bg-navy-950/70 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl relative fade-in">
+            <button onclick="closeModal('sendRequestModal')" class="absolute top-4 right-4 w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-600 flex items-center justify-center">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+
+            <h3 class="text-lg font-extrabold text-navy-900">Send GST Work Request</h3>
+            <p class="text-xs text-slate-500 mt-1 mb-4">Sending request to <strong id="reqTargetProName" class="text-teal-600">GST Professional</strong>.</p>
+
+            <form onsubmit="handleSendWorkRequest(event)" class="space-y-4">
+                <input type="hidden" id="reqTargetProId">
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-1">Service Required *</label>
+                    <select id="reqServiceType" required class="w-full px-3.5 py-2.5 border border-slate-300 rounded-xl text-sm focus:outline-none focus:border-teal-500">
+                        <option value="Monthly GST Return Filing (GSTR-1 & 3B)">Monthly GST Return Filing (GSTR-1 & 3B)</option>
+                        <option value="New GST Registration">New GST Registration</option>
+                        <option value="GST Audit / Notice Reply">GST Audit / Notice Reply</option>
+                        <option value="GST Reconciliation & Accounting">GST Reconciliation & Accounting</option>
+                    </select>
+                </div>
+
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-1">Requirement Details *</label>
+                    <textarea id="reqMessage" rows="3" required placeholder="Share details about your business turnover, filing period, or GST support needed..." class="w-full px-3.5 py-2 border border-slate-300 rounded-xl text-sm focus:outline-none focus:border-teal-500"></textarea>
+                </div>
+
+                <button type="submit" class="w-full py-3 bg-teal-500 hover:bg-teal-600 text-white font-bold rounded-xl text-sm shadow-md transition-colors">
+                    Submit Work Request →
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- ==================== MODAL 5: UPLOAD GST DOCUMENT (PRO -> SPECIFIC CLIENT FOLDER) ==================== -->
+    <div id="uploadDocModal" class="hidden fixed inset-0 z-50 bg-navy-950/70 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl relative fade-in">
+            <button onclick="closeModal('uploadDocModal')" class="absolute top-4 right-4 w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-600 flex items-center justify-center">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+
+            <h3 class="text-lg font-extrabold text-navy-900">Save Document to Client Folder</h3>
+            <p class="text-xs text-slate-500 mt-1 mb-4">This document will be stored inside <strong id="uploadTargetClientLabel" class="text-teal-600">the client's folder</strong> and synced directly with their portal account.</p>
+
+            <form onsubmit="handleUploadDocument(event)" class="space-y-4">
+                <input type="hidden" id="docTargetClientId">
+                <div class="bg-slate-50 border border-slate-200 rounded-xl p-3 flex items-center gap-3">
+                    <div class="w-9 h-9 rounded-lg bg-navy-900 text-white flex items-center justify-center text-sm shrink-0">
+                        <i class="fa-solid fa-folder-closed"></i>
+                    </div>
+                    <div>
+                        <p class="text-[10px] font-bold uppercase text-slate-400">Target Client Folder</p>
+                        <p class="text-xs font-extrabold text-navy-900" id="docClientDisplay">Verma Traders & Co.</p>
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-1">Document Title *</label>
+                    <input type="text" id="docTitleInput" required placeholder="e.g., GSTR-3B Return Acknowledgement - Nov" class="w-full px-3.5 py-2.5 border border-slate-300 rounded-xl text-sm focus:outline-none focus:border-teal-500">
+                </div>
+
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-1">Document Category *</label>
+                    <select id="docCategoryInput" required class="w-full px-3.5 py-2.5 border border-slate-300 rounded-xl text-sm focus:outline-none focus:border-teal-500">
+                        <option value="GST Registration Certificate">GST Registration Certificate</option>
+                        <option value="GSTR-3B Filed Summary">GSTR-3B Filed Summary</option>
+                        <option value="GSTR-1 Sales Report">GSTR-1 Sales Report</option>
+                        <option value="GST Challan / Tax Receipt">GST Challan / Tax Receipt</option>
+                    </select>
+                </div>
+
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-1">Select File (PDF / Image)</label>
+                    <input type="file" id="docFileInput" accept=".pdf,.png,.jpg,.jpeg" class="w-full text-xs text-slate-500 file:mr-3 file:py-2 file:px-4 file:rounded-lg file:border-0 file:text-xs file:font-bold file:bg-teal-50 file:text-teal-700 hover:file:bg-teal-100">
+                </div>
+
+                <button type="submit" class="w-full py-3 bg-navy-900 hover:bg-navy-800 text-white font-bold rounded-xl text-sm shadow-md transition-colors">
+                    Save in Client Folder
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- ==================== MODAL 6: ADD PENDING WORK TASK (PRO) ==================== -->
+    <div id="addTaskModal" class="hidden fixed inset-0 z-50 bg-navy-950/70 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl relative fade-in">
+            <button onclick="closeModal('addTaskModal')" class="absolute top-4 right-4 w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-600 flex items-center justify-center">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+
+            <h3 class="text-lg font-extrabold text-navy-900">Add Client GST Work / Task</h3>
+            <p class="text-xs text-slate-500 mt-1 mb-4">Create a compliance task and due date to track pending GST filings.</p>
+
+            <form onsubmit="handleAddTask(event)" class="space-y-4">
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-1">Select Client *</label>
+                    <select id="taskClientSelect" required class="w-full px-3.5 py-2.5 border border-slate-300 rounded-xl text-sm focus:outline-none focus:border-teal-500"></select>
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-1">Task / Filing Description *</label>
+                    <input type="text" id="taskTitleInput" required placeholder="e.g., GSTR-1 Monthly Filing" class="w-full px-3.5 py-2.5 border border-slate-300 rounded-xl text-sm focus:outline-none focus:border-teal-500">
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-1">Due Date *</label>
+                    <input type="date" id="taskDueDateInput" required class="w-full px-3.5 py-2.5 border border-slate-300 rounded-xl text-sm focus:outline-none focus:border-teal-500">
+                </div>
+                <button type="submit" class="w-full py-3 bg-teal-500 hover:bg-teal-600 text-white font-bold rounded-xl text-sm shadow-md">
+                    Save Pending Task
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- ==================== MODAL 7: DOCUMENT VIEWER / PREVIEW ==================== -->
+    <div id="docViewerModal" class="hidden fixed inset-0 z-50 bg-navy-950/75 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-white rounded-2xl max-w-xl w-full p-6 shadow-2xl relative fade-in">
+            <button onclick="closeModal('docViewerModal')" class="absolute top-4 right-4 w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-600 flex items-center justify-center">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+
+            <div class="flex items-center gap-3 mb-4">
+                <div class="w-10 h-10 rounded-xl bg-teal-50 text-teal-600 flex items-center justify-center text-lg">
+                    <i class="fa-solid fa-file-pdf"></i>
+                </div>
+                <div>
+                    <h3 class="text-base font-extrabold text-navy-900" id="viewerDocTitle">Document Preview</h3>
+                    <p class="text-xs text-slate-500" id="viewerDocMeta">Uploaded on Dec 05, 2026</p>
+                </div>
+            </div>
+
+            <!-- Official GST Document Preview Card -->
+            <div class="border-2 border-dashed border-slate-300 rounded-xl p-4 sm:p-5 bg-slate-50 text-slate-700 space-y-3 text-xs">
+                <div class="flex justify-between items-center border-b border-slate-200 pb-2 font-mono">
+                    <span class="font-bold text-navy-900">SAS GST CONNECT • DOCUMENT VAULT RECORD</span>
+                    <span class="text-teal-600 font-bold" id="viewerSourceBadge">VERIFIED COPY</span>
+                </div>
+
+                <!-- Actual Uploaded File Preview Container (Image / PDF / File Info) -->
+                <div id="viewerActualFileBox" class="bg-white border border-slate-200 rounded-xl p-3 flex flex-col items-center justify-center min-h-[140px]">
+                    <img id="viewerPreviewImage" src="" alt="Uploaded Document Preview" class="hidden max-h-72 w-auto rounded-lg border border-slate-200 object-contain">
+                    <iframe id="viewerPreviewPdf" src="" class="hidden w-full h-72 rounded-lg border border-slate-200" title="PDF Document Preview"></iframe>
+                    <div id="viewerFileMetaFallback" class="text-center py-3 space-y-1">
+                        <i class="fa-solid fa-file-lines text-2xl text-teal-600"></i>
+                        <p class="font-bold text-navy-900" id="viewerOriginalFileName">No external file attached</p>
+                        <p class="text-[11px] text-slate-400" id="viewerOriginalFileType">Record entry</p>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 pt-1 font-mono">
+                    <div><span class="text-slate-400">Category:</span> <strong id="viewerDocCat">GST Return</strong></div>
+                    <div><span class="text-slate-400">Status:</span> <strong class="text-emerald-600">STORED & VERIFIED</strong></div>
+                    <div><span class="text-slate-400">Client Entity:</span> <strong id="viewerClientName">Verma Traders & Co.</strong></div>
+                    <div><span class="text-slate-400">Uploaded By:</span> <strong id="viewerProName">CA Rahul Sharma</strong></div>
+                </div>
+                <div class="bg-white p-3 rounded border border-slate-200 mt-2 text-[11px] text-slate-600 leading-relaxed font-mono" id="viewerDocSummary">
+                    This document is securely archived in SAS GST Connect for compliance reference.
+                </div>
+            </div>
+
+            <div class="mt-5 flex justify-end gap-3">
+                <button onclick="closeModal('docViewerModal')" class="px-4 py-2 text-xs font-bold text-slate-600 bg-slate-100 hover:bg-slate-200 rounded-xl">
+                    Close
+                </button>
+                <button onclick="downloadSimulatedDoc()" class="px-4 py-2 text-xs font-bold text-white bg-teal-500 hover:bg-teal-600 rounded-xl flex items-center gap-2">
+                    <i class="fa-solid fa-download"></i> <span id="downloadBtnLabel">Download File</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== FOOTER ==================== -->
+    <footer class="bg-navy-900 text-white py-10 px-4 text-center mt-auto">
+        <div class="max-w-4xl mx-auto space-y-2">
+            <h2 class="text-lg font-extrabold tracking-wide">SAS GST CONNECT</h2>
+            <p class="text-xs text-slate-300">Connecting GST professionals and businesses through one unified platform.</p>
+            <p class="text-[11px] text-slate-400 pt-1">Independent service platform. Not affiliated with the Government of India, GSTN, or any tax authority.</p>
+        </div>
+        <div class="border-t border-slate-800 mt-6 pt-5 text-xs text-slate-400">
+            © 2026 SAS GST Connect. All Rights Reserved.
+        </div>
+    </footer>
+
+    <!-- ==================== EXTERNAL JAVASCRIPT FILE ==================== -->
+    <script src="script.js"></script>
+</body>
+</html>
